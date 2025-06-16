@@ -14,3 +14,30 @@ This addon packs several **professional-grade techniques** commonly used in the 
 - [FFT Ocean Baker](wiki/FFT-Ocean): a tool that streamlines the process of baking Blender's FFT-based ocean modifier into a set of tiling, looping textures containing displacement offsets, normals & peaks. It is considered experimental due to the bake's performance issues.
 
 This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compendium) that provides additional information relevant to all the tools and techniques listed above.
+
+# RELEASE NOTES
+
+0.1 - Early access
+
+# TODO
+
+- Object Animation Textures
+   - Implement it
+   - Write doc
+
+- Ocean Baker
+   - Complete implementation
+   - Write doc
+
+- Tech Art Compendium
+   - Lumen: Do more research
+   - Nanite: Do more research
+   - Raytracing: Do more research
+
+- Features
+   - Corrective shapekey: provide shapekey A & B and generate shapekey C so that A+B result in the provided pose
+   - Adjacency map (nearest uv boundary)
+   - Tangent map (spline interpolation for VAT/BAT/OAT)
+   - Template addon: release a minimalist addon with good file structure and barebone code done
+   - Curve SDF
+   - Bake 2D Pose in UVs and output lerp curves
