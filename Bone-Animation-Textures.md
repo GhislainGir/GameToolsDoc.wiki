@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat.gif?raw=true" alt="vat"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat.gif?raw=true" alt="vat"/>
 </p>
 
 **Bone Animation Texture** (*BAT*) is a technique similar to **Vertex Animation Texture** (*VAT*), though likely more recent. It is also poorly documented and much less commonly implemented, despite offering several notable advantages over *VAT*. I'm not even sure BAT is its official name—it's quite common to broadly label any kind of vertex animation technique as VAT—but we'll roll with it.
@@ -28,19 +28,19 @@ It may help to break down the algorithm into **two parts**: what happens during 
 The algorithm begins by **baking the skinning data**—*per vertex*—into a texture. Each vertex is assigned a **unique UV coordinate**—using a dedicated UV map—to be **centered on a unique texel** in the texture.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_01.png?raw=true" alt="bat_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_01.png?raw=true" alt="bat_01"/>
 </p>
 
 The width of this texture is determined by the *number of vertices* in the mesh. If the vertex count exceeds a certain limit, such as 4K, resulting in an excessively wide texture, vertices can be distributed across *multiple rows*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_02.png?raw=true" alt="bat_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_02.png?raw=true" alt="bat_02"/>
 </p>
 
 For each vertex, the algorithm identifies the most **influential weight groups and their corresponding bones**. The number of bones considered is arbitrary and user-defined, though most implementations limit this to **four**. Using more bones is usually unnecessary and *would affect performance*, more on this topic further below.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_03.png?raw=true" alt="bat_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_03.png?raw=true" alt="bat_03"/>
 </p>
 
 > [!NOTE]
@@ -49,19 +49,19 @@ For each vertex, the algorithm identifies the most **influential weight groups a
 Once the most influential bones for each vertex are identified, **each bone is assigned a unique index**—typically with index *0* for the *root* bone, *1* for the *first child in the hierarchy*, and so on.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_04.png?raw=true" alt="bat_04"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_04.png?raw=true" alt="bat_04"/>
 </p>
 
 The **indices of the four most influential bones** are stored in the *RGBA* channels of the texel assigned to the vertex, ordered from **most to least influential**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_05.png?raw=true" alt="bat_05"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_05.png?raw=true" alt="bat_05"/>
 </p>
 
 The corresponding **bone weights** are stored in the texel just below. If a vertex was originally skinned to more than four bones, the weights are *normalized* so their total equals 1.0.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_06.png?raw=true" alt="bat_06"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_06.png?raw=true" alt="bat_06"/>
 </p>
 
 The **skinning texture** is therefore quite **lightweight**—typically just **two texels per vertex** to store *up to four bone indices and their corresponding weights*. However, this isn’t a strict requirement. If each vertex is skinned to only two bones, for example, the indices could be stored in the R and G channels, and the weights in the B and A channels, reducing the texture size even further to just one texel per vertex. On the other hand, you could opt for a more expensive approach by using additional texels per vertex—or even a second texture—to store up to eight bone indices and weights. The sky's the limit.
@@ -80,13 +80,13 @@ To do this, it's common to create **two additional lightweight textures**: one f
 The **bone index determines the column in which each bone’s data is stored**: the root bone, *index 0*, in the first column, the first child, *index 1*, in the second, and so on. Each row stores the position and rotation data for a specific animation frame.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_07.png?raw=true" alt="bat_07"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_07.png?raw=true" alt="bat_07"/>
 </p>
 
 Frames are typically **stacked vertically**, similar to how it's done in [**Vertex Animation Textures**](Vertex-Animation-Textures#packing-interpolation-padding--resolution) (*VAT*). *VAT* stores data per vertex per frame, which often results in textures wider than 4K—especially since it's now common to work with high-vertex-count meshes. In such cases, data for a single frame may need to span multiple rows or be stored sequentially, as explained in the *VAT* article.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_08.png?raw=true" alt="bat_08"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_08.png?raw=true" alt="bat_08"/>
 </p>
 
 With **Bone Animation Textures**, this is rarely necessary, as even the most complex characters usually have no more than a couple of hundred deforming bones. However, if you're working with an edge case involving a very high bone count, the same approach used in *VAT* can be applied—stacking the data for a single frame across multiple rows. This, of course, prevents the use of pixel interpolation to achieve smooth frame blending.  In any case, pixel interpolation is only applicable in certain scenarios, as some data types—such as bitpacked quaternions, and quaternions in general—cannot be linearly interpolated. We won’t go further into that here, as it’s already covered in the *VAT* article.
@@ -98,13 +98,13 @@ Once the bone indices, weights, and transforms have been baked into textures, th
 This process can seem *unintuitive* at first, but it becomes clearer when *simplified*. Instead of starting with an *organic object*—typically skinned using multiple bone influences per vertex, like a human character with smooth deformations—it’s easier to imagine a **mechanical skeletal character**. In this simpler model, **each joint is controlled by a single bone**, and all vertices associated with that joint are influenced by that *one bone only*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_10.png?raw=true" alt="bat_10"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_10.png?raw=true" alt="bat_10"/>
 </p>
 
 This information is stored in the previously baked **skinning texture**. Each vertex UV points to a unique texel that contains the **bone index in the red channel**, and **the bone weight in the red channel** of the texel directly *below*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_09.png?raw=true" alt="bat_09"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_09.png?raw=true" alt="bat_09"/>
 </p>
 
 > [!NOTE]
@@ -113,37 +113,37 @@ This information is stored in the previously baked **skinning texture**. Each ve
 Using the bone index, the textures storing the bone transforms can be sampled at the corresponding row to fetch the correct transform for each vertex—row 0 for bone index 0 (typically the root bone), row 1 for bone index 1, and so on—at the line corresponding to the desired animation frame.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_11.png?raw=true" alt="bat_11"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_11.png?raw=true" alt="bat_11"/>
 </p>
 
 However, there’s a catch: the vertex movement required to reconstruct the animation must be **relative to the mesh’s reference pose**—typically the first frame of the animation. The first frame should therefore apply *no offset or rotation*, because the static mesh, as-is, **already matches that pose**. The second frame, and each one after that, must apply **transforms relative to the first frame**, applying only the necessary movement to match that specific pose.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_12.png?raw=true" alt="bat_12"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_12.png?raw=true" alt="bat_12"/>
 </p>
 
 This is done in two steps: **first, vertices must be rotated around the bone’s pivot point** based on the *difference in rotation between the current frame’s target pose and the reference pose*. To make this clearer, we’ll illustrate the process one bone at a time, starting with the **end bone**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_13.png?raw=true" alt="bat_13"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_13.png?raw=true" alt="bat_13"/>
 </p>
 
 After that, vertices are **offset** by the amount of **bone movement relative to the reference pose**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_14.png?raw=true" alt="bat_14"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_14.png?raw=true" alt="bat_14"/>
 </p>
 
 This process is repeated for every vertex and, consequently, for every bone, effectively *applying the animation pose*. The bone rotation is applied first in the reference pose, followed by its offset.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_15.png?raw=true" alt="bat_15"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_15.png?raw=true" alt="bat_15"/>
 </p>
 
 To summarize, we need bone data in both **absolute space**—to define the reference pose and thus the pivot points for rotation—and **relative to the reference pose**—to describe how much movement to apply. That’s why the **first row** in the texture(s) typically contains the bone transforms baked in **absolute space**, while the **subsequent rows store the relative transforms for each animation frame**. The vertex shader can simply *ignore* the data from that first row to preserve the static mesh already being in the reference pose.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_16.png?raw=true" alt="bat_16"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_16.png?raw=true" alt="bat_16"/>
 </p>
 
 > [!NOTE]
@@ -152,13 +152,13 @@ To summarize, we need bone data in both **absolute space**—to define the refer
 This may seem inconsequential, but it causes problems when using pixel interpolation to achieve smooth frame blending. When UVs are vertically offset to play the animation, they eventually reach the final row of pixels. At that point, the UV coordinates wrap around (at least by default), causing the last frame to blend with the first row—which contains the reference pose—leading to visual artifacts.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_17.png?raw=true" alt="bat_17"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_17.png?raw=true" alt="bat_17"/>
 </p>
 
 To avoid this, padding can be applied. This is thoroughly explained in the *VAT* article. One approach is to insert the last frame between the reference pose and the actual first frame. To be safe, the first frame can be duplicated at the end of the sequence as well. This effectively isolate the animation clip from the row of pixels storing the reference pose. This may be redundant if padding is already added to each NLA clip individually, as demonstrated in the *VAT* article.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_18.png?raw=true" alt="bat_18"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_18.png?raw=true" alt="bat_18"/>
 </p>
 
 To **reconstruct the skeletal animation in the vertex shader**, the first row of the transform textures is sampled to get the bone data in the **reference pose**, and the **row corresponding to the desired animation frame** is sampled to retrieve the **relative transform**. Using the bone’s position from the reference pose, the bone’s relative rotation is applied first, followed by the relative position offset, to reconstruct the final animated position, as described above.
@@ -194,7 +194,7 @@ A panel called 'Frames' lets you customize how the **frame range** and **referen
 - The **Custom** mode lets you specify a custom animation range and step.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_frames.png?raw=true" alt="bat_panel_frames"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_frames.png?raw=true" alt="bat_panel_frames"/>
 </p>
 
 Not much needs to be said about the **Scene** and **Custom** modes, but the **NLA** mode offers additional features and comes with extra constraints.
@@ -211,7 +211,7 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 > Clips that are looping should likely be clipped to remove the duplicated start and end frames. It’s also recommended to separate each clip by one frame; otherwise, the end frame of one clip will be replaced by the start frame of the next.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_add_clip.gif?raw=true" alt="bat_add_clip"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_add_clip.gif?raw=true" alt="bat_add_clip"/>
 </p>
 
 > [!NOTE]
@@ -225,7 +225,7 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 A panel called '*Skinning Data*', located in the '*Textures*' panel, lets you customize several options related to generating and exporting the **skinning texture(s)**, which contain the bone indices and weights.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_skinningdata.png?raw=true" alt="bat_panel_skinningdata"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_skinningdata.png?raw=true" alt="bat_panel_skinningdata"/>
 </p>
 
 - **Max Width**: Maximum allowed texture width. Exceeding this may cancel the bake.
@@ -237,7 +237,7 @@ A panel called '*Skinning Data*', located in the '*Textures*' panel, lets you cu
 For each texture, *another list* lets you specify **how many texels to allocate per vertex**, as well as what to store in each texel. As discussed in this article, it's common to use two texels per vertex to encode the indices and weights of the four most influential bones.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_skinningdata_row.png?raw=true" alt="bat_panel_skinningdata_row"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_skinningdata_row.png?raw=true" alt="bat_panel_skinningdata_row"/>
 </p>
 
 ## Panel - Textures: Animation Data
@@ -245,7 +245,7 @@ For each texture, *another list* lets you specify **how many texels to allocate 
 A panel called '*Animation Data*', located in the '*Textures*' panel, lets you customize several options related to generating and exporting the **animation textures**, which may store the bone positional data, as well as rotational data, and more.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_animationdata.png?raw=true" alt="bat_panel_animationdata"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_animationdata.png?raw=true" alt="bat_panel_animationdata"/>
 </p>
 
 - **Max Width**: Maximum allowed texture width. Exceeding this may cancel the bake.
@@ -259,7 +259,7 @@ A panel called '*Animation Data*', located in the '*Textures*' panel, lets you c
 A panel called '*Export*', located in the '*Textures*' panel, lets you customize how the generated textures (skinning & animation) are exported, if exported at all.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_texexport.png?raw=true" alt="bat_panel_texexport"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_texexport.png?raw=true" alt="bat_panel_texexport"/>
 </p>
 
 - **Export**: Enable to export the generated textures to an EXR file upon bake completion
@@ -272,7 +272,7 @@ A panel called '*Export*', located in the '*Textures*' panel, lets you customize
 A panel called '*Mesh*' lets you customize several options related to generating & exporting the baked mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_mesh.png?raw=true" alt="bat_panel_mesh"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_mesh.png?raw=true" alt="bat_panel_mesh"/>
 </p>
 
 - **Scale**: Scale factor for the baked offsets/positions. This compensates for Blender's default unit (1 meter) and aligns with the target application's unit system. A default factor of 100 is used to convert from meters to centimeters, Unreal's default unit
@@ -293,7 +293,7 @@ A panel called '*Mesh*' lets you customize several options related to generating
 A panel called '*XML*' lets you customize the export options for the XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_xml.png?raw=true" alt="bat_panel_xml"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_xml.png?raw=true" alt="bat_panel_xml"/>
 </p>
 
 - **Export**: Enable to export an XML file containing information about the bake process (recommended)
@@ -313,13 +313,13 @@ This feature allows the animation of a single high-resolution mesh to be baked i
 The first step is to ensure that all objects are properly skinned to an armature, and that they share a single animation modifier pointing to that unique armature object. This armature must contain animation clips in an NLA track.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_bake_setup.png?raw=true" alt="bat_bake_setup"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_setup.png?raw=true" alt="bat_bake_setup"/>
 </p>
 
 Next, set up the skinning texture. This process is straightforward, as it’s assumed that most users will want to bake the indices and weights of the four most influential bones. Clicking the '+' icon will automatically populate and configure the skinning texture's row list—which appears below—to bake the bone indices and weights.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_bake_skinning.png?raw=true" alt="bat_panel_bake_skinning"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_bake_skinning.png?raw=true" alt="bat_panel_bake_skinning"/>
 </p>
 
 Using a custom solution, such as baking indices and weights into vertex colors or using a single row to store two indices and two weights, is also possible and should be simple enough, but won’t be covered here.
@@ -330,25 +330,25 @@ Using a custom solution, such as baking indices and weights into vertex colors o
 Next, set up the animation texture. This step involves a bit more clicking, as it offers a high degree of flexibility. Begin by clicking the '+' icon to add a new texture to the list, and rename it as desired.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_bake_animation.png?raw=true" alt="bat_panel_bake_animation"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_bake_animation.png?raw=true" alt="bat_panel_bake_animation"/>
 </p>
 
 Then, configure what to store in the red channel. We'll assume most users will follow the common *BAT* approach: storing XYZ position in the RGB channels of one texture, and axis-angle rotation in the RGBA channels of a second texture. To start, set the red channel to Position to store the X component.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_bake_pos_01.png?raw=true" alt="bat_bake_pos_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_pos_01.png?raw=true" alt="bat_bake_pos_01"/>
 </p>
 
 Configure the green and blue channels to Position as well, to store the Y and Z components.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_bake_pos_03.png?raw=true" alt="bat_bake_pos_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_pos_03.png?raw=true" alt="bat_bake_pos_03"/>
 </p>
 
 Next, create a second texture, rename it as needed, and configure its RGBA channels to store the axis-angle rotation data accordingly.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_bake_rot.png?raw=true" alt="bat_bake_rot"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_rot.png?raw=true" alt="bat_bake_rot"/>
 </p>
 
 Most data types can be remapped to the [0:1] range using the '*Remap*' feature, allowing them to be stored in 8-bit textures—provided you're aware of the limitations that come with lower precision. When reading this data back from the texture, it must be remapped to its original [min:max] range using the reported offset and range values.
@@ -368,7 +368,7 @@ The bake should generate a new mesh object, with the skinning & animation image(
 It's a good idea to check the generated mesh's vertex-to-texel UV map. Each vertex should be centered on a unique texel in the first row of pixels, and the number of rows should match the configuration used for the bake.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_bake_result_uv.png?raw=true" alt="bat_bake_result_uv"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_result_uv.png?raw=true" alt="bat_bake_result_uv"/>
 </p>
 
 ### Visualization
@@ -380,16 +380,16 @@ This feature has not been implemented yet, but it’s expected to eventually all
 Simply import the .fbx into your game engine. In *Unreal Engine*, you may want to check the following import options. 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_mesh_import.png?raw=true" alt="bat_mesh_import"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_mesh_import.png?raw=true" alt="bat_mesh_import"/>
 </p>
 
 > [!NOTE]
 > If it wasn’t automatically exported, you’ll need to manually export the generated mesh to .fbx. Blender’s default export settings should work fine.
 
-You'll also probably want to tweak the mesh's [bounds](https://github.com/GhislainGir/BlenderGameTools/wiki/tech-art-compendium#bounds) using the info stated in the 'report' panel and/or XML file.
+You'll also probably want to tweak the mesh's [bounds](https://github.com/GhislainGir/BlenderGameToolsDoc/wiki/tech-art-compendium#bounds) using the info stated in the 'report' panel and/or XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_bake_mesh_offset.png?raw=true" alt="bat_bake_mesh_offset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_mesh_offset.png?raw=true" alt="bat_bake_mesh_offset"/>
 </p>
 
 > [!Important]
@@ -405,20 +405,20 @@ Each may need to be compressed in different formats:
 - Uncompressed 32-bit HDR: *BAT*s are unlikely to require 32-bit HDR textures, unless the texture stores an XYZW quaternion bit-packed into a single float. Most bone-related data—such as indices, weights, and transforms—can typically be represented accurately enough with 16-bit precision.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_bake_tex.png?raw=true" alt="bat_bake_tex"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_tex.png?raw=true" alt="bat_bake_tex"/>
 </p>
 
 For skinning textures that store indices and weights, *Nearest sampling* is required to prevent pixel interpolation. Each element must sample a specific texel, and any blending with neighboring data can corrupt the result. This *may* also be the cause for animation textures, except in a few cases where pixel interpolation can be used without artifacts to achieve frame interpolation for free, as discussed in this article.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_texture_filter_small.png?raw=true" alt="bat_texture_filter_small"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_texture_filter_small.png?raw=true" alt="bat_texture_filter_small"/>
 </p>
 
 > [!NOTE]
 > If the textures weren’t automatically exported, you’ll need to manually export them as .exr using the following settings.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_export_img_settings.png?raw=true" alt="bat_export_img_settings"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_export_img_settings.png?raw=true" alt="bat_export_img_settings"/>
 </p>
 
 ### Report
@@ -426,7 +426,7 @@ For skinning textures that store indices and weights, *Nearest sampling* is requ
 Once a bake is attempted, a report panel will appear in the '*BAT Baker*' main panel, providing valuable insights into the baked information.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_panel_report.png?raw=true" alt="bat_panel_report"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_report.png?raw=true" alt="bat_panel_report"/>
 </p>
 
 - **Export**: Exports the report to an XML file following the XML export settings.
@@ -446,7 +446,7 @@ The process of reconstructing the skeletal animation can be puzzling at first. A
 The first step is to retrieve the bone indices and weights from the **skinning texture**. This is done using a special **vertex-to-texel UV map** created specifically for this purpose—typically the second UV Map. The texture is sampled twice: once to read the upper row, which contains the indices of the four most influential bones stored in the RGBA channels, and once to read the lower row, which holds the corresponding weights, also in the RGBA channels.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_ue_01.png?raw=true" alt="bat_ue_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_01.png?raw=true" alt="bat_ue_01"/>
 </p>
 
 > [!NOTE]
@@ -455,19 +455,19 @@ The first step is to retrieve the bone indices and weights from the **skinning t
 Weights should have been normalized during the baking process, but to be safe, they can be normalized again in the vertex shader to ensure they sum up to 1. This guarantees that the vertex skinning is correctly reconstructed. Renormalizing is actually **mandatory if you choose to skip some influencing bones**—for example, to support level of detail (LOD) optimizations or to create a more efficient vertex shader at the cost of reduced animation fidelity. 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_ue_02.png?raw=true" alt="bat_ue_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_02.png?raw=true" alt="bat_ue_02"/>
 </p>
 
 Renormalizing weights is actually an inexpensive and quite straightforward process. It simply involves **summing all the relevant weights and dividing each individual weight by that total**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_ue_03.png?raw=true" alt="bat_ue_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_03.png?raw=true" alt="bat_ue_03"/>
 </p>
 
 Next, the animation textures that store the bone transforms need to be sampled to retrieve the animation data. The row to sample corresponds to the bone index, while the line to sample corresponds to the frame. Determining which frame to access is often a function of time, or it may be provided by external systems such as Niagara—so the exact implementation can vary. Here’s one possible approach that allows you to isolate a specific clip within the baked frames.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_ue_04.png?raw=true" alt="bat_ue_04"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_04.png?raw=true" alt="bat_ue_04"/>
 </p>
 
 With the frame and bone index available, the textures storing the bone positional and rotational data can be sampled. The position texture need to be sampled twice: first to retrieve the row containing the absolute transforms baked in reference pose, and then to get the relative transforms at the desired animation frame. The rotation texture, on the other hand, only needs to be sampled once at the corresponding animation frame.
@@ -475,7 +475,7 @@ With the frame and bone index available, the textures storing the bone positiona
 Using the sampled positional and rotational data, the vertex's local position can be rotated around the bone’s pivot point in the reference pose using the axis-angle rotation. After the rotation, the position is offset based on the bone’s translation. The same rotation should also be applied to the vertex’s local normal to preserve correct shading and deformation. Both the rotation and the offset must be weighted by the bone's influence to accurately replicate skinning.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_ue_05.png?raw=true" alt="bat_ue_05"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_05.png?raw=true" alt="bat_ue_05"/>
 </p>
 
 > [!NOTE]
