@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat.gif?raw=true" alt="vat"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat.gif?raw=true" alt="vat"/>
 </p>
 
 **Vertex Animation Texture** (*VAT*) is one of the simplest technique for **baking skeletal animation(s)** (or any animation) **into textures** by encoding data per vertex, per frame, in pixels. These textures are then sampled in a **vertex shader** to **play the animation** on a **static mesh**.
@@ -14,7 +14,7 @@ This can lead to **significant performance gains**, as rendering *skeletal meshe
 For **each frame and vertex**, an **XYZ offset** is stored in the **RGB channels** of a **unique pixel** in a texture. That vertex offset indicates how much the vertex has moved from the rest pose, at that frame.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_01.png?raw=true" alt="vat_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_01.png?raw=true" alt="vat_01"/>
 </p>
 
 > [!NOTE]
@@ -23,7 +23,7 @@ For **each frame and vertex**, an **XYZ offset** is stored in the **RGB channels
 Offsetting vertices in a vertex shader **does not update the normals** for various [technical reasons](tech-art-compendium#fixing-normals). Thus, **for each frame and vertex**, it's also common to bake the **XYZ vertex normal into a second VAT**. This can be skipped if the animations are minimal, with little movement, and/or if you don't mind the lighting issues you get from *not* updating the normals (e.g. for distant props).
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_02.png?raw=true" alt="vat_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_02.png?raw=true" alt="vat_02"/>
 </p>
 
 > [!IMPORTANT]
@@ -32,13 +32,13 @@ Offsetting vertices in a vertex shader **does not update the normals** for vario
 Finally, to sample the offset and normal VATs, a special UVMap is created to center each vertex on a unique texel, allowing each vertex to sample its 'dedicated' texel(s) in the VATs using this UVMap.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_03.png?raw=true" alt="vat_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_03.png?raw=true" alt="vat_03"/>
 </p>
 
 Playing the animation in the vertex shader thus simply involves *manipulating the UV coordinates* of that UVMap to sample the texels corresponding to the desired frame. Often, it simply boils down to offsetting the V component with *time*, assuming a **one-frame-per-row** packing scheme was used, more on that further below.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_04.png?raw=true" alt="vat_04"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_04.png?raw=true" alt="vat_04"/>
 </p>
 
 # What and when for?
@@ -54,7 +54,7 @@ Skeletal animations allow real-time manipulation of bone data, adding physics, h
 The simplest way to store data in a *VAT* is using a **one-frame-per-row** packing scheme. Let's consider baking a skeletal mesh made up of **400 vertices** and having **200 frames** of animation. The resulting *VAT resolution would be 400x200*: 200 rows (frames) of 400 pixels (vertices). In other words, the *VAT* would contain the data of every vertex for every frame, with one frame stacked on top of another. This data could include the vertex offsets for each frame, the normals, or any other vertex attribute.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_05.png?raw=true" alt="vat_05"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_05.png?raw=true" alt="vat_05"/>
 </p>
 
 > [!IMPORTANT]
@@ -69,13 +69,13 @@ The simplest way to store data in a *VAT* is using a **one-frame-per-row** packi
 **Playing the animation** involves sampling the texture and **offsetting the V coordinate by one row/texel at a time**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_06.png?raw=true" alt="vat_06"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_06.png?raw=true" alt="vat_06"/>
 </p>
 
 Since each frame is *adjacent* in the texture, the pixel interpolation that naturally occurs when sampling a texture on the GPU can be used to **get frame linear interpolation for free**. *UVs between two frames will average them*, allowing the V axis to be simply *scrolled* to get a butter smooth animation.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_row_interp.gif?raw=true" alt="vat_row_interp"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_row_interp.gif?raw=true" alt="vat_row_interp"/>
 </p>
 
 > [!NOTE]
@@ -87,19 +87,19 @@ Since each frame is *adjacent* in the texture, the pixel interpolation that natu
 Frame interpolation can be troublesome when **baking multiple animations** and **looping a specific one**. *VATs* are often used to **render and animate crowds**, where some kind of state machine *selects* and *cycles through animations*. Playing a specific clip in a *VAT* containing multiple clips merely involves *clamping the V coordinate* to a specific *clip's range* and *wrapping* it around when needed.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_clip_01.png?raw=true" alt="vat_clip_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_clip_01.png?raw=true" alt="vat_clip_01"/>
 </p>
 
 In such a case, pixel interpolation (and thus frame interpolation) can be an issue because, when looping a specific clip, we would need to interpolate between that clip's last and first frames. However, since the *VAT* describes the whole animation as a simple stack of frames, the last frame will instead interpolate with the first frame of the next clip, and the first frame with the last frame of the previous clip.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_clip_02.png?raw=true" alt="vat_clip_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_clip_02.png?raw=true" alt="vat_clip_02"/>
 </p>
 
 This can be fixed by adding extra frames to the VAT, a process we may call **padding**. For each clip, *insert its last frame before its first*, and *append its first frame after its last*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_clip_03.png?raw=true" alt="vat_clip_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_clip_03.png?raw=true" alt="vat_clip_03"/>
 </p>
 
 While **padding** duplicates frames and thus slightly **increases the VAT resolution**, the benefits should outweigh the drawbacks. That is, assuming you do use GPU interpolation to get frame interpolation for free, *else padding serves no purpose*.
@@ -121,31 +121,31 @@ Finally, assuming you don’t want to exceed 4096 pixels, it obviously limits yo
 The workaround is to use **multiple rows** to store **one frame**'s worth of vertex data.
 
 <p align="center">
-   <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_07.png?raw=true" alt="vat_07"/>
+   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_07.png?raw=true" alt="vat_07"/>
 </p>
 
 **Sampling** the animation then involves offsetting the V coordinates by the **appropriate row/texel amount**. Note that pixel interpolation can no longer be used for frame interpolation, as it would partially cause interpolation with other vertex data, not the next frame. Additionally, **padding** becomes irrelevant since interpolation is no longer an option.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_row_interp_row.gif?raw=true" alt="vat_row_interp_row"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_row_interp_row.gif?raw=true" alt="vat_row_interp_row"/>
 </p>
 
 At this point, there are plenty of reasons to use **Nearest sampling** to prevent the GPU from interpolating pixels and instead pick the closest texel. This may be especially relevant if you bake many vertices and/or frames. As the *VAT* resolution increases to contain more data, the distance between each texel diminishes, potentially causing precision issues, since every vertex is purposely centered on each texel to sample that texel and that texel only.
 
 <p align="center">
-   <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_08.png?raw=true" alt="vat_08"/>
+   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_08.png?raw=true" alt="vat_08"/>
 </p>
 
 Precision, when it comes to storing numbers in computers, is an issue as old as computer science. In fact, each vertex UV isn’t exactly centered on a texel. There’s often a slight bit of jitter, and the amount of imprecision can become concerning as the distance between texels becomes too small, or in other words, as the *VAT* size increases. This is especially true since UVs are typically stored as 16-bit floats by default in most game engines, including *Unreal Engine*. This is discussed in further detail [here](tech-art-compendium#texture-compression-settings-interpolation--nearest-sampling).
 
 <p align="center">
-   <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_09.png?raw=true" alt="vat_09"/>
+   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_09.png?raw=true" alt="vat_09"/>
 </p>
 
 Sampling a *VAT* with pixel interpolation may introduce a small amount of '*data corruption*', as each vertex might *not precisely sample the desired frame or vertex data*. Here's a visualization of four texels labeled a, b, c, and d, with a vertex initially centered on texel b. Imprecision from floating-point precision issues causes the UV to deviate slightly, resulting in the vertex sampling the VAT and the four nearest texels slightly contributing to the final sample. This issue becomes more pronounced as the VAT resolution increases, reducing the space between each texel and making the same amount of imprecision result in a greater percentage of deviation, leading to a higher amount of interpolation.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_interp_bilinear.png?raw=true" alt="vat_interp_bilinear"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_interp_bilinear.png?raw=true" alt="vat_interp_bilinear"/>
 </p>
 
 While having data from the next or previous frame participate slightly in the sample for a given frame wouldn't be the end of the world, the data from the vertex to the left or right creeping in is another story. This is really problematic because these vertices aren’t guaranteed to be neighboring vertices in the mesh, or even vertices receiving the same motion. Thus, the values encoded in neighboring texels might drastically vary, and any interpolation—even by a small amount—might result in visible corruption.
@@ -155,19 +155,19 @@ This is especially true for tools like Pivot Painter, which rely on bit-packing 
 Therefore, even though using GPU interpolation to achieve frame interpolation for free sounds great, **Nearest sampling is often recommended, if not mandatory**. This method picks the nearest texel instead of interpolating between the four nearest ones.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_interp_nearest.png?raw=true" alt="vat_interp_nearest"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_interp_nearest.png?raw=true" alt="vat_interp_nearest"/>
 </p>
 
 That said, using **Nearest sampling** might not even totally fix imprecision issues because of 16-bit float UVs. As you approach 4K and higher resolutions, the distance between each texel is so small that the amount of imprecision in the UVs is great enough for the GPU to pick the wrong texel for some vertices.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_interp_nearest_fail.png?raw=true" alt="vat_interp_nearest_fail"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_interp_nearest_fail.png?raw=true" alt="vat_interp_nearest_fail"/>
 </p>
 
 Here’s an example with a mesh having 4090 vertices, and thus using a 4K-wide single-frame-per-row VAT, configured to use 16-bit UVs. Nearest sampling isn’t able to resolve the interpolation issues because the wrong texels are picked!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_uv_prec_01.png?raw=true" alt="vat_uv_prec_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_uv_prec_01.png?raw=true" alt="vat_uv_prec_01"/>
 </p>
 
 In such case, you 32-bit float UVs are required (called *full precision UVs in Unreal Engine*). This obviously makes the mesh use [more memory](tech-art-compendium#uv-map-cost-and-count) and should only be enabled if you encounter an issue that you're sure is caused by 16-bit float UVs.
@@ -175,7 +175,7 @@ In such case, you 32-bit float UVs are required (called *full precision UVs in U
 Note that using **Nearest sampling** *may* therefore no longer be required, thanks to UVs being much more precisely centered on each texel, greatly reducing any interpolation issues. You may thus still leverage pixel interpolation once more and get frame interpolation for free—assuming the vertex count allows you to pack **one frame per row**! Yay!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_uv_prec_02.png?raw=true" alt="vat_uv_prec_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_uv_prec_02.png?raw=true" alt="vat_uv_prec_02"/>
 </p>
 
 > [!NOTE]
@@ -185,7 +185,7 @@ Note that using **Nearest sampling** *may* therefore no longer be required, than
 > In *Unreal Engine*, **Nearest sampling** must be enabled on a per-texture basis. To do this, double-click on a texture asset, open the '*Details*' panel, go to the '*Texture*' subpanel, and find the '*Filter*' option, which is set to '*Default (from Texture Group)*' by default.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_texture_filter.png?raw=true" alt="vat_texture_filter"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_texture_filter.png?raw=true" alt="vat_texture_filter"/>
 </p>
 
 > [!NOTE]
@@ -194,25 +194,25 @@ Note that using **Nearest sampling** *may* therefore no longer be required, than
 To conclude on packing methods, there are, of course, other approaches. Here’s one more, which could be called **continuous**, and that best utilizes the empty pixels that you may either get with the **one-frame-per-row** packing scheme *if* requiring POT *VATs*, or with the **multiple-rows-per-frame** packing scheme.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_underflow_01.png?raw=true" alt="vat_underflow_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_underflow_01.png?raw=true" alt="vat_underflow_01"/>
 </p>
 
 A significant number of texels might go unused if you're not careful, especially with the **multiple-rows-per-frame** packing scheme. A single vertex overflow could result in an extra row of pixels with just one texel used.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_overflow_01.png?raw=true" alt="vat_overflow_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_overflow_01.png?raw=true" alt="vat_overflow_01"/>
 </p>
 
 The **continuous** packing method simply stores one frame after the other and leaves no empty pixel. Here's an example in the case of *underflow*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_underflow_02.png?raw=true" alt="vat_underflow_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_underflow_02.png?raw=true" alt="vat_underflow_02"/>
 </p>
 
 And in the case of *overflow*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_overflow_02.png?raw=true" alt="vat_overflow_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_overflow_02.png?raw=true" alt="vat_overflow_02"/>
 </p>
 
 This requires a *more complex algorithm to generate the UVs for sampling the VATs*, and is considered **experimental** as it still needs thorough testing to ensure it doesn’t encounter precision issues with a high frame count. On paper, this **continuous** packing method promises to make the most of the *VAT*'s resolution and allows data to be tightly packed in POT textures, ensuring wide hardware support.
@@ -227,13 +227,13 @@ Sampling a *continuously* packed *VAT* involves **shifting both the U and V comp
 Here's a visualization of the steps described above in the case of underflow (when the vertex count is lower than the *VAT* width). The image shows three frames *continuously* stacked in the *VAT*, with the vertex UVs centered on each texel of the first frame, along with the necessary steps to offset the UVs to sample the second frame.
 
 <p align="left">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_underflow_03.png?raw=true" alt="vat_underflow_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_underflow_03.png?raw=true" alt="vat_underflow_03"/>
 </p>
 
 And here's a visualization in the case of overflow (when the vertex count is greater than the *VAT* width).
 
 <p align="left">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_overflow_03.png?raw=true" alt="vat_overflow_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_overflow_03.png?raw=true" alt="vat_overflow_03"/>
 </p>
 
 Nearest sampling *is* required, as the large texel offset along the U axis causes too much imprecision, and the packing scheme itself prevents frame interpolation with pixel interpolation. Again, this is an experimental packing technique, but I was able to use it with a 4K vertex mesh and around 120 frames. Use at your own risk; it's recommended to stick with the default 'stack of rows' method instead.
@@ -250,25 +250,25 @@ The fragment shader is responsible for **computing the base color** of each scre
 Interpolating vertex attributes works well in most cases and is not only useful but necessary to achieve smooth renders. For example, *UVs are interpolated to find the correct texture coordinates for a given screen pixel*, as well as *normals for per-pixel lighting calculations*. The following figure shows a screen made up of pixels, with a triangle drawn on it. The highlighted pixel will output a UV for texture sampling in the pixel shader, which is an interpolation of the triangle vertices' UVs using barycentric coordinates.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_barycentric.png?raw=true" alt="vat_barycentric"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_barycentric.png?raw=true" alt="vat_barycentric"/>
 </p>
 
 The *normal VAT* stores an *XYZ normal* in the *RGB channels* for each vertex and frame. However, while vertices may be 'assigned' to a single texel in the VAT and centered on it, *they are still connected to form triangles*!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_interp_01.gif?raw=true" alt="vat_interp_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_interp_01.gif?raw=true" alt="vat_interp_01"/>
 </p>
 
 Thus, when sampling the normal VAT to correct normals in the fragment shader, the *sampling coordinates are computed per pixel based on the interpolated vertex UVs*, resulting in **UVs being positioned very arbitrarily between texels** in the VAT.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_normal_interp_02.png?raw=true" alt="vat_normal_interp_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_normal_interp_02.png?raw=true" alt="vat_normal_interp_02"/>
 </p>
 
 This causes the pixel shader to interpolate values between texels, leading to angular discontinuities at the pixel level, as you are sampling normals tied to *discrete texels* instead of smooth values that can be interpolated. In other words, a mess! This is especially noticeable when using **Nearest sampling**, which does not interpolate between texels but instead snap to the closest texel, causing **banding** in the final rendered output.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_normal_interp_01.png?raw=true" alt="vat_normal_interp_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_normal_interp_01.png?raw=true" alt="vat_normal_interp_01"/>
 </p>
 
 The **solution is to sample the normal VAT in the vertex shader**, just like with the *offset VAT*. The **sampled normal is to be stored in vertex attributes**, typically as *extra UVs*, so the *pixel shader can interpolate the normal stored in the vertex attributes*, rather than interpolating the UVs in order to sample the normal VAT.
@@ -276,13 +276,13 @@ The **solution is to sample the normal VAT in the vertex shader**, just like wit
 This may sound complex, but, in many game engines, it can be as simple as using *custom UVs to store the normal VAT sample*, or even easier in Unreal Engine by using a [vertex interpolator](tech-art-compendium#customvertex-interpolators) node. Same but different. Afaik, Unity seems to offer a similar feature called '*Custom Interpolators*'.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_custom_uv.png?raw=true" alt="vat_custom_uv"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_custom_uv.png?raw=true" alt="vat_custom_uv"/>
 </p>
 
 Voilà! The normal VAT is sampled in the vertex shader, and the normal is stored in the UVs for the pixel shader to interpolate.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_normal_interp_03.png?raw=true" alt="vat_normal_interp_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_normal_interp_03.png?raw=true" alt="vat_normal_interp_03"/>
 </p>
 
 # Documentation
@@ -294,7 +294,7 @@ The *VAT* tool lets you bake vertex animation textures using **two different mod
 A panel called '*Mesh*' lets you customize several options related to generating & exporting the baked mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_panel_mesh.png?raw=true" alt="vat_panel_mesh"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_panel_mesh.png?raw=true" alt="vat_panel_mesh"/>
 </p>
 
 - **Scale**: Scale factor for the baked offsets/positions. This compensates for Blender's default unit (1 meter) and aligns with the target application's unit system. A default factor of 100 is used to convert from meters to centimeters, Unreal's default unit
@@ -313,7 +313,7 @@ A panel called '*Mesh*' lets you customize several options related to generating
 A panel called '*Textures*' lets you customize several options related to generating and exporting the offset and/or normal VATs.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_panel_textures.png?raw=true" alt="vat_panel_textures"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_panel_textures.png?raw=true" alt="vat_panel_textures"/>
 </p>
 
 - **Max Width**: Maximum allowed texture width. Exceeding this may cancel the bake due to an excess of vertices or frames
@@ -337,7 +337,7 @@ A panel called '*Textures*' lets you customize several options related to genera
 A panel called '*XML*' lets you customize the export options for the XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_panel_xml.png?raw=true" alt="vat_panel_xml"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_panel_xml.png?raw=true" alt="vat_panel_xml"/>
 </p>
 
 - **Export**: Enable to export an XML file containing information about the bake process (recommended)
@@ -353,7 +353,7 @@ A panel called '*XML*' lets you customize the export options for the XML file.
 As the name implies, the **'Mesh Sequence' bake mode assumes that the vertex animation will be derived from a list of meshes**, with the frame count determined by the number of meshes.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_meshseq_01.png?raw=true" alt="vat_bake_meshseq_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_meshseq_01.png?raw=true" alt="vat_bake_meshseq_01"/>
 </p>
 
 > [!IMPORTANT]
@@ -366,13 +366,13 @@ This technique only supports the baking of *a single mesh*, as selecting multipl
 The second bake mode, called **'Animation,' allows you to bake vertex animation textures from animation data**. Whether the mesh is keyframed, animated using an armature modifier, or deformed by shape keys, it doesn't matter. You simply need to **specify a start and end frame**—or let the tool automatically decide, if possible—and the bake should perfectly capture the movement of the vertices you see when scrubbing the timeline within that range.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_anim.gif?raw=true" alt="vat_bake_anim"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_anim.gif?raw=true" alt="vat_bake_anim"/>
 </p>
 
 Baking multiple objects at once *is supported* and will result in a single unified mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_anim_01.png?raw=true" alt="vat_bake_anim_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_anim_01.png?raw=true" alt="vat_bake_anim_01"/>
 </p>
 
 ### Frames
@@ -384,7 +384,7 @@ Selecting this mode will reveal an additional panel called 'Frames', where you c
 - The **Custom** mode lets you specify a custom animation range and step.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_panel_frames.png?raw=true" alt="vat_panel_frames"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_panel_frames.png?raw=true" alt="vat_panel_frames"/>
 </p>
 
 Not much needs to be said about the **Scene** and **Custom** modes, but the **NLA** mode offers additional features and comes with extra constraints.
@@ -406,14 +406,14 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 > Clips that are looping should likely be clipped to remove the duplicated start and end frames. It’s also recommended to separate each clip by one frame; otherwise, the end frame of one clip will be replaced by the start frame of the next.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_add_clip.gif?raw=true" alt="vat_add_clip"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_add_clip.gif?raw=true" alt="vat_add_clip"/>
 </p>
 
 > [!WARNING]
 > When baking multiple objects, it’s highly recommended to ensure *all objects share the same animation*. While using different NLA strips in different orders on different objects is partially supported, it may cause issues with all the features listed above (stepping, padding, clip exclusion. The resulting *VAT* will also likely be unusable with state machines, as you won’t be able to select a specific clip for a particular object: the animation will be baked, and multiple clips will play at once, probably making the *VAT* less versatile.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_nla.png?raw=true" alt="vat_bake_nla"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_nla.png?raw=true" alt="vat_bake_nla"/>
 </p>
 
 > [!NOTE]
@@ -427,7 +427,7 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 This feature, exposed when baking an ‘Animation’, allows the animation of a single high-res mesh to be baked into a vertex animation based on a low-res mesh. While this may result in approximations or undesired outcomes, it can be very useful for generating LODs, simplifying a mesh, etc.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_retarget_mesh.png?raw=true" alt="vat_bake_retarget_mesh"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_retarget_mesh.png?raw=true" alt="vat_bake_retarget_mesh"/>
 </p>
 
 Multiple high-res objects can target multiple low-res objects, but each pair must be unique. A low-res object cannot be targeted by multiple high-res objects.
@@ -435,20 +435,20 @@ Multiple high-res objects can target multiple low-res objects, but each pair mus
 This must be enabled on a per-object basis. Simply add a custom object property called '**BakeTarget**' to the high-res object and make it point to the desired low-res object. The '**BakeTarget**' custom property name can be changed in the Vertex Animation panel, **Mesh > Property**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_retarget.png?raw=true" alt="vat_bake_retarget"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_retarget.png?raw=true" alt="vat_bake_retarget"/>
 </p>
 
 > [!IMPORTANT]
 > If you need multiple high-res objects to target the same low-res object (e.g. a single low-res character originally made of multiple high-res meshes), you will need to merge the high-res meshes into a single mesh. This may require some manipulation with modifiers etc., but there is no workaround.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_retarget_merge.png?raw=true" alt="vat_bake_retarget_merge"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_retarget_merge.png?raw=true" alt="vat_bake_retarget_merge"/>
 </p>
 
 The retargeting feature relies on a **mapping process that aims to associate each vertex of the low poly mesh with the nearest surface point on the high-res mesh**. To achieve the most efficient mapping, you'll want to choose a frame with the fewest intersections, such as a **T-Pose**. This can be done by setting the *reference frame mode* to **Custom** and specifying a custom frame.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_retarget_tpose.png?raw=true" alt="vat_bake_retarget_tpose"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_retarget_tpose.png?raw=true" alt="vat_bake_retarget_tpose"/>
 </p>
 
 > [!NOTE]
@@ -457,13 +457,13 @@ The retargeting feature relies on a **mapping process that aims to associate eac
 Of course, most animations you want to bake into a VAT *won’t* include a T-Pose. However, you can add a **single-frame T-Pose NLA clip outside the bake range**. That said, when using the NLA mode, the range is automatically derived from the NLA clips, so the T-Pose clip will be included. It can, however, be excluded using an exclusion list as shown below.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_retarget_exclusion.png?raw=true" alt="vat_bake_retarget_exclusion"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_retarget_exclusion.png?raw=true" alt="vat_bake_retarget_exclusion"/>
 </p>
 
 Retargeting successful!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_retarget.gif?raw=true" alt="vat_bake_retarget"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_retarget.gif?raw=true" alt="vat_bake_retarget"/>
 </p>
 
 ## Bake - Simulation
@@ -471,7 +471,7 @@ Retargeting successful!
 Baking simulated cloth and similar effects is completely possible. In fact, if the mesh moves while you're scrubbing through the animation timeline, the bake should accurately capture the visible motion. However, in this case, you won’t be working with NLA clips, so you’ll need to set a frame range—either manually or based on the scene’s settings—then select the desired object(s) and press Bake. Voilà!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_cloth.gif?raw=true" alt="vat_bake_cloth"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_cloth.gif?raw=true" alt="vat_bake_cloth"/>
 </p>
 
 ## Bake - Result
@@ -483,7 +483,7 @@ The bake should produce a new mesh object and at least one VAT image saved withi
 It’s a good idea to check the generated mesh’s vertex-to-texel UVMap to ensure you have the correct context to work with. Are the frames stacked in a single row or multiple rows? Was that the expected result? etc.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_result_uv.png?raw=true" alt="vat_bake_result_uv"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_result_uv.png?raw=true" alt="vat_bake_result_uv"/>
 </p>
 
 ### Visualization
@@ -494,7 +494,7 @@ It’s a good idea to check the generated mesh’s vertex-to-texel UVMap to ensu
 The generated mesh includes a GeoNode modifier to automatically preview the baked offsets and normals directly in Blender. Just scrub the timeline within the baked frame range.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_geonodes.png?raw=true" alt="vat_bake_geonodes"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_geonodes.png?raw=true" alt="vat_bake_geonodes"/>
 </p>
 
 > [!NOTE] 
@@ -508,7 +508,7 @@ The generated mesh includes a GeoNode modifier to automatically preview the bake
 Simply import the .fbx into your game engine. In *Unreal Engine*, you may want to check the following import options. 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_mesh_import.png?raw=true" alt="vat_mesh_import"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_mesh_import.png?raw=true" alt="vat_mesh_import"/>
 </p>
 
 > [!NOTE]
@@ -517,7 +517,7 @@ Simply import the .fbx into your game engine. In *Unreal Engine*, you may want t
 You'll also probably want to tweak the mesh's [bounds](tech-art-compendium#bounds) using the info stated in the 'report' panel and/or XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_mesh_offset.png?raw=true" alt="vat_bake_mesh_offset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_mesh_offset.png?raw=true" alt="vat_bake_mesh_offset"/>
 </p>
 
 > [!IMPORTANT]
@@ -533,7 +533,7 @@ The **offset** .exr may be encoded in:
 - uncompressed 32-bit *HDR*: safest choice, though it comes with a higher memory footprint.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_tex_offset.png?raw=true" alt="vat_bake_tex_offset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_tex_offset.png?raw=true" alt="vat_bake_tex_offset"/>
 </p>
 
 The **normal** .exr may be encoded in:
@@ -542,20 +542,20 @@ The **normal** .exr may be encoded in:
 - uncompressed 32-bit *HDR*: safest option but probably overkill to store normals (highest memory footprint).
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_bake_tex_normal.png?raw=true" alt="vat_bake_tex_normal"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_bake_tex_normal.png?raw=true" alt="vat_bake_tex_normal"/>
 </p>
 
 > [!NOTE]
 > If the textures weren’t automatically exported, you’ll need to manually export them as .exr using the following settings.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_export_img_settings.png?raw=true" alt="vat_export_img_settings"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_export_img_settings.png?raw=true" alt="vat_export_img_settings"/>
 </p>
 
 The filter options will likely need to be set to Nearest, except in a few cases where pixel interpolation can be used without artifacts to achieve frame interpolation for free, as thoroughly discussed in this article.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_texture_filter_small.png?raw=true" alt="vat_texture_filter_small.png"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_texture_filter_small.png?raw=true" alt="vat_texture_filter_small.png"/>
 </p>
 
 ### Report
@@ -563,7 +563,7 @@ The filter options will likely need to be set to Nearest, except in a few cases 
 Once a bake is attempted, a report panel will appear in the Vertex Animation panel, providing valuable insights into the baked information.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_panel_report.png?raw=true" alt="vat_panel_report"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_panel_report.png?raw=true" alt="vat_panel_report"/>
 </p>
 
 - **Export**: Exports the report to an XML file following the XML export settings.
@@ -589,7 +589,7 @@ Finally, the '*Unit*' subpanel summarizes the world-space coordinate system used
 The report can be exported to XML, which may potentially be used to automate the import process in a game engine through a custom importer that parses this file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/vat_xml.png?raw=true" alt="vat_xml"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_xml.png?raw=true" alt="vat_xml"/>
 </p>
 
 ### Troubleshooting
@@ -614,7 +614,7 @@ The report can be exported to XML, which may potentially be used to automate the
 The VAT tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the VAT tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/VAT/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
