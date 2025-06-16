@@ -17,29 +17,29 @@ While you do usually need to follow *general guidelines* when *authoring a UV ma
 Let’s start with a basic idea and iterate on it. This asset is composed of many individual grass blades, each with its **own pivot point**, allowing them to rotate around it to potentially simulate wind motion amongst other things.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_uv_pivot_01.gif?raw=true" alt="data_uv_pivot_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_uv_pivot_01.gif?raw=true" alt="data_uv_pivot_01"/>
 </p>
 
 However, once exported into a game engine, these individual meshes are **merged**, and their **pivot points are lost**. As a result, applying a simple oscillating rotation in the vertex shader causes the entire mesh to rotate together.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_pivot_01.png?raw=true" alt="data_pivot_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_pivot_01.png?raw=true" alt="data_pivot_01"/>
 </p>
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_uv_pivot_02.gif?raw=true" alt="data_uv_pivot_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_uv_pivot_02.gif?raw=true" alt="data_uv_pivot_02"/>
 </p>
 
 Therefore, the idea is to **store these pivot points** so they survive the export process and can be retrieved in the vertex shader. In other words, we can **create a UV map** where **each vertex stores a UV coordinate corresponding to the XY position of the pivot point** it needs to rotate around.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/uv.png?raw=true" alt="uv"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/uv.png?raw=true" alt="uv"/>
 </p>
 
 Here, each vertex has a UV coordinate corresponding to the XY origin of the object it belongs to, taking into account the differences between Blender's and the target application's world and UV coordinate systems—more on that below.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_uv_pivot_04.gif?raw=true" alt="data_pivot_04"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_uv_pivot_04.gif?raw=true" alt="data_pivot_04"/>
 </p>
 
 > [!IMPORTANT]
@@ -48,11 +48,11 @@ Here, each vertex has a UV coordinate corresponding to the XY origin of the obje
 Once the mesh is exported into a game engine, that extra UV map can be accessed to read the value it stores. In this case, the XY components of the pivot position.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_pivot_02.png?raw=true" alt="data_pivot_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_pivot_02.png?raw=true" alt="data_pivot_02"/>
 </p>
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_uv_pivot_03.gif?raw=true" alt="data_uv_pivot_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_uv_pivot_03.gif?raw=true" alt="data_uv_pivot_03"/>
 </p>
 
 > [!IMPORTANT]
@@ -67,7 +67,7 @@ Once the mesh is exported into a game engine, that extra UV map can be accessed 
 For this asset, the Z component is irrelevant since all pivot points are placed on the ground—Z is simply 0 and doesn't need to be stored. However, if the Z component of the pivot point did need to be stored, it could be saved in the U coordinate of an additional UV map, leaving the V component available for any other necessary data. In this way, the full XYZ pivot can be reconstructed by reading from multiple texture coordinates.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_pivot_03.png?raw=true" alt="data_pivot_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_pivot_03.png?raw=true" alt="data_pivot_03"/>
 </p>
 
 Because UVs can be stored as 32-bit floats, [bit-packing](#tech-art-compendium#packing) can be used to efficiently combine multiple lower-precision values into a single UV channel—more on this further below.
@@ -101,13 +101,13 @@ This isn’t a limitation when storing a unit vector like the object’s forward
 However, when storing a non-unit vector, like the object’s XYZ position, things become more complicated.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/normal_01.png?raw=true" alt="normal_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/normal_01.png?raw=true" alt="normal_01"/>
 </p>
 
 Even though the values can be remapped so they fit within the unit sphere, the resulting vectors typically lie inside the volume of the unit sphere rather than on its surface. Which means that once normalized, these vectors get projected back onto its surface, corrupting the positions baked in the XYZ components.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/normal_02.png?raw=true" alt="normal_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/normal_02.png?raw=true" alt="normal_02"/>
 </p>
 
 Another way to look at it is to imagine a linear gradient being baked into just the X component of the normal, with Y and Z set to 0.0. It becomes clear that if the resulting XYZ vector must have unit length, the X component alone can only be 1.0, effectively destroying the gradient data. To preserve the gradient, another component—Y or Z—must be adjusted to maintain unit length. This can be achieved with the following equation:
@@ -123,13 +123,13 @@ This normalization is likely enforced at many stages of the pipeline—internall
 Therefore, *as far as I know*, storing an arbitrary non-unit XYZ vector is **not** feasible. However, it is still possible to store **two** of its components and creating a 2D vector that lies within a unit circle.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/normal_03.png?raw=true" alt="normal_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/normal_03.png?raw=true" alt="normal_03"/>
 </p>
 
 By using the third component, it's possible to reconstruct a unit vector by projecting the 2D vector onto the surface of the sphere. This ensures the final XYZ vector has a unit length while preserving the remapped values stored in the first two components.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/normal_04.png?raw=true" alt="normal_04"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/normal_04.png?raw=true" alt="normal_04"/>
 </p>
 
 For this reason, when the tool detects that a **non-unit XYZ vector** is baked into the normals, it will discard the Z component. This can be observed in the '*report*' panel, where one of the data layers will be missing—more on that below. Keep in mind, this does not occur when baking a **unit** vector, where all three XYZ components of the normal can be normally used.
@@ -145,11 +145,11 @@ In short, storing *any* value in the normal will override the original normal da
 > Storing custom data in normals likely requires very specific export and import settings in both your DCC software and your game engine, like *Unreal Engine*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/mesh_export_normal.png?raw=true" alt="mesh_export_normal"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/mesh_export_normal.png?raw=true" alt="mesh_export_normal"/>
 </p>
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/mesh_import_normal.png?raw=true" alt="mesh_import_normal"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/mesh_import_normal.png?raw=true" alt="mesh_import_normal"/>
 </p>
 
 > [!IMPORTANT]
@@ -172,7 +172,7 @@ To summarize, it's essential to decide whether you want to work in local or worl
 The image below illustrates these two scenarios: at the top, rotation around the world X axis is performed in world space, which requires the pivots stored in UVs to be transformed from local to world space. At the bottom, rotation around the world X axis is performed in local space, relative to the object, which requires the world X axis to be transformed into local space and then normalized to eliminate the effect of the object's scale.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Compendium/matrix_transform_ls_ws.png?raw=true" alt="matrix_transform_ls_ws"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transform_ls_ws.png?raw=true" alt="matrix_transform_ls_ws"/>
 </p>
 
 # Documentation
@@ -184,7 +184,7 @@ The process of baking data is, for the most part, quite straightforward, but bef
 A panel called '*Mesh*' lets you customize several options related to generating & exporting the baked mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_panel_mesh.png?raw=true" alt="data_panel_mesh"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_panel_mesh.png?raw=true" alt="data_panel_mesh"/>
 </p>
 
 - **Origin**: Optional object to use as the baking origin instead of the world origin. It takes into account the object's location, rotation, and scale, which may lead to unexpected results. For this reason, it's considered **experimental**, but it might be useful in rare cases.
@@ -208,7 +208,7 @@ A panel called '*Mesh*' lets you customize several options related to generating
 A panel called '*XML*' lets you customize the export options for the XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_panel_xml.png?raw=true" alt="data_panel_xml"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_panel_xml.png?raw=true" alt="data_panel_xml"/>
 </p>
 
 - **Export**: Enable to export an XML file containing information about the bake process (recommended)
@@ -224,26 +224,26 @@ A panel called '*XML*' lets you customize the export options for the XML file.
 The Data Baker tool is a complete rewrite of my old, now deprecated '*Data Baker Addon*'. It introduces a new paradigm I called **Data Layers**. Users are now completely free to pack any kind of data into any vertex attribute using layers.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_02.png?raw=true" alt="data_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_02.png?raw=true" alt="data_02"/>
 </p>
 
 For example, you might create three layers to store an object’s XYZ positions in UV maps, while packing the object's forward XYZ axis into the Vertex Color RGB channels, and a linear mask into the Alpha channel.
 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_01.png?raw=true" alt="data_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_01.png?raw=true" alt="data_01"/>
 </p>
 
 While this approach offers a high degree of flexibility, it also introduces more opportunities for conflicts. For instance, two data layers might target the same UV map and channel. The tool is designed to detect such conflicts, which will be indicated by a warning icon next to the affected layer’s name.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_03.png?raw=true" alt="data_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_03.png?raw=true" alt="data_03"/>
 </p>
 
 If you're unsure as to what causes such warning, simply attempt a bake — the tool will display a helpful message pointing out any issues.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_04.png?raw=true" alt="data_04"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_04.png?raw=true" alt="data_04"/>
 </p>
 
 > [!NOTE]
@@ -256,7 +256,7 @@ If you're unsure as to what causes such warning, simply attempt a bake — the t
 What’s most exciting about this new layer paradigm is the ability to bit-pack any data. Simply select the XY, XYZ or Fraction storage mode and target a layer.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_05.png?raw=true" alt="data_05"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_05.png?raw=true" alt="data_05"/>
 </p>
 
 For example, the XYZ components of an object’s position can be bit-packed into a single UV channel—using the 'UV - XYZ' storage mode—, while the XYZ components of its forward, right or up axis can be packed into another—assuming you can manage the precision loss, afford the minimal unpacking cost, and use 32-bit UVs.
@@ -264,7 +264,7 @@ For example, the XYZ components of an object’s position can be bit-packed into
 When selecting a storage mode that allows bit-packing, two new buttons will appear to the right of the data layer list, **allowing you to change which layer is targeted**. This is indicated by a *right arrow* in front of the targeted layer. 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_06.png?raw=true" alt="data_06"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_06.png?raw=true" alt="data_06"/>
 </p>
 
 You'll also be able to specify which '*virtual component*' the selected layer will use for storage. If you're packing two layers using the 'XY' method, the layer that targets another can decide whether to store its data in the X or Y component, leaving the other component for the targeted layer.
@@ -303,7 +303,7 @@ The bake should produce a new mesh object that contains the data baked in vertex
 Once the bake is complete, it's a good idea to double-check that the correct vertex attributes were created or modified on the generated mesh. While it may be difficult—or even impossible—to debug specific values when the bake involves remapping, bit-packing, or differences in world and UV coordinate axes, it's still worth verifying that the expected number of UV maps were generated, Vertex Color channels created, and/or custom normals adjusted.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_bake_result.png?raw=true" alt="data_bake_result"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_bake_result.png?raw=true" alt="data_bake_result"/>
 </p>
 
 ### Mesh
@@ -311,14 +311,14 @@ Once the bake is complete, it's a good idea to double-check that the correct ver
 Simply import the .fbx into your game engine. In Unreal Engine, you may want to check the following import options.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_mesh_import.png?raw=true" alt="data_mesh_import"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_mesh_import.png?raw=true" alt="data_mesh_import"/>
 </p>
 
 > [!NOTE]
 > If it wasn’t automatically exported, you’ll need to manually export the generated mesh to .fbx. Consider using the following export settings
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/mesh_export_normal.png?raw=true" alt="mesh_export_normal"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/mesh_export_normal.png?raw=true" alt="mesh_export_normal"/>
 </p>
 
 ### Report
@@ -326,7 +326,7 @@ Simply import the .fbx into your game engine. In Unreal Engine, you may want to 
 Once a bake is attempted, a report panel will appear in the Vertex Animation panel, providing valuable insights into the baked information.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_panel_report.png?raw=true" alt="data_panel_report"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_panel_report.png?raw=true" alt="data_panel_report"/>
 </p>
 
 - Export: Exports the report to an XML file following the XML export settings.
@@ -337,7 +337,7 @@ This panel provides global information about the bake that won’t be covered in
 Each baked layer will be listed, and when bit-packing is used, the layer will indicate which other layer it has packed. The '*report*' panel will also display the min/max range to use to remap the values back to their initial range after [unpacked](#tech-art-compendium#packing) with the adequate algorithm.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/data_bake_report_pack.png?raw=true" alt="data_bake_report_pack"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/data_bake_report_pack.png?raw=true" alt="data_bake_report_pack"/>
 </p>
 
 ### Troubleshooting
@@ -364,7 +364,7 @@ Each baked layer will be listed, and when bit-packing is used, the layer will in
 The Data Baker tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the Data Baker tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Data/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Data/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
