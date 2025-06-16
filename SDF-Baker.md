@@ -10,13 +10,13 @@ A signed distance field is, as the name suggests, a field where *each point stor
 This field can be discretized in 2D using a texture, where each pixel represents the distance to the nearest surface at that point in 2D space.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_base.png?raw=true" alt="sdf_base"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_base.png?raw=true" alt="sdf_base"/>
 </p>
 
 The distance field can also be discretized in 3D using a *pseudo-volume* texture, where each voxel represents the distance to the closest surface at that point in the 3D volume.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_base_3d.png?raw=true" alt="sdf_base_3d"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_base_3d.png?raw=true" alt="sdf_base_3d"/>
 </p>
 
 > [!NOTE]
@@ -38,7 +38,7 @@ The process of baking an SDF is quite straightforward, but before diving into it
 The SDF tool allows you to define the volume to bake using two different modes, available in the '*Voxels*' panel.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_panel_voxels.png?raw=true" alt="sdf_panel_voxels"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_panel_voxels.png?raw=true" alt="sdf_panel_voxels"/>
 </p>
 
 - **Selection**: The volume automatically encapsulates all selected meshes, with an optional extra offset in X, Y, and Z.
@@ -59,7 +59,7 @@ This panel also allows you to adjust the **number of voxels** to bake along the 
 A panel called '*Texture*' lets you customize several options related to generating and exporting the SDF texture.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_panel_tex.png?raw=true" alt="sdf_panel_tex"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_panel_tex.png?raw=true" alt="sdf_panel_tex"/>
 </p>
 
 - **Distance**: Control how distances are encoded in the texture
@@ -81,7 +81,7 @@ A panel called '*Texture*' lets you customize several options related to generat
 A panel called '*Mesh*' lets you customize several options related to generating & exporting the baked mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_panel_mesh.png?raw=true" alt="sdf_panel_mesh"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_panel_mesh.png?raw=true" alt="sdf_panel_mesh"/>
 </p>
 
 - **Scale**: Scale applied during baking (e.g. meters to centimeters)
@@ -99,7 +99,7 @@ A panel called '*Mesh*' lets you customize several options related to generating
 A panel called '*XML*' lets you customize the export options for the XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_panel_xml.png?raw=true" alt="sdf_panel_xml"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_panel_xml.png?raw=true" alt="sdf_panel_xml"/>
 </p>
 
 - **Export**: Enable to export an XML file containing information about the bake process (recommended)
@@ -115,7 +115,7 @@ A panel called '*XML*' lets you customize the export options for the XML file.
 In most cases, it’s as simple as keeping the default settings, selecting the meshes you want to include in the bake, and clicking **Bake**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_bake.gif?raw=true" alt="sdf_bake"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_bake.gif?raw=true" alt="sdf_bake"/>
 </p>
 
 ## Bake - 2D SDF
@@ -123,7 +123,7 @@ In most cases, it’s as simple as keeping the default settings, selecting the m
 To bake a 2D SDF, you'll want to set **custom bounds**, specify a flat mesh, set the amount of '*voxels in Z*' to **1**, and the '*frames per row*' to **1** as well.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_bake_2d.gif?raw=true" alt="sdf_bake_2d"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_bake_2d.gif?raw=true" alt="sdf_bake_2d"/>
 </p>
 
 ## Bake - Result
@@ -145,7 +145,7 @@ Additionally, a pseudo-volume texture is generated, storing the SDF tiles or Z-s
 The texture can be imported directly into Unreal Engine and converted into a proper volume texture by right-clicking the texture asset and selecting '**Create Volume Texture**'. You’ll likely need to adjust the '**Tile Size X**' and '**Tile Size Y**' settings to match the **X** and **Y voxel counts** you set in Blender.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_tex_to_vol.gif?raw=true" alt="sdf_tex_to_vol"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_tex_to_vol.gif?raw=true" alt="sdf_tex_to_vol"/>
 </p>
 
 > [!NOTE]
@@ -154,7 +154,7 @@ The texture can be imported directly into Unreal Engine and converted into a pro
 The result can be easily visualized in *Unreal Engine* using **Volumetric Fog** and a **Volume Material** applied to the exported SDF bounds mesh, as demonstrated here.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_ue.png?raw=true" alt="sdf_ue"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_ue.png?raw=true" alt="sdf_ue"/>
 </p>
 
 ### Report
@@ -162,7 +162,7 @@ The result can be easily visualized in *Unreal Engine* using **Volumetric Fog** 
 Once a bake is attempted, a report panel will appear in the SDF Baker panel, providing valuable insights into the baked information.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_panel_report.png?raw=true" alt="sdf_panel_report"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_panel_report.png?raw=true" alt="sdf_panel_report"/>
 </p>
 
 - **Export**: Exports the report to an XML file following the XML export settings.
@@ -189,7 +189,7 @@ The '*Texture*' subpanel provides valuable information about whether the SDF was
 Finally, a '*Legacy*' panel allows you to generate an SDF using geometry nodes. This process isn't streamlined and requires rendering the generated mesh with a top-down orthographic camera. It was deprecated in favor of a fully Python-based algorithm but has been retained for educational purposes, in case you find the geometry nodes graph useful.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/sdf_panel_legacy.png?raw=true" alt="sdf_panel_legacy"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/sdf_panel_legacy.png?raw=true" alt="sdf_panel_legacy"/>
 </p>
 
 ## Presets
@@ -197,7 +197,7 @@ Finally, a '*Legacy*' panel allows you to generate an SDF using geometry nodes. 
 The SDF Baker tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the SDF tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/SDF/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
