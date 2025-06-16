@@ -13,17 +13,17 @@ Once online access is granted, you will be able to see the extensions listed ins
 If, for any reason, this isn't an option, you could still first download a **ZIP** of this git repo.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Installation/install_01.png?raw=true" alt="install_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Installation/install_01.png?raw=true" alt="install_01"/>
 </p>
 
 Then, open the **Edit > Preferences** window.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Installation/install_02.png?raw=true" alt="install_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Installation/install_02.png?raw=true" alt="install_02"/>
 </p>
 
 Go to the **Get Extensions** tab and search for **Install from Disk** in the dropdown menu located at the very top-right. Select the downloaded zip file and that should install the addon.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/Installation/install_04.png?raw=true" alt="install_04"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Installation/install_04.png?raw=true" alt="install_04"/>
 </p>
