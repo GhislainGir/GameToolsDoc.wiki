@@ -1,0 +1,16 @@
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Logo.png?raw=true" alt="blender game tools"/>
+</p>
+
+Welcome to the **Blender Game Tools** wiki!
+
+This addon packs several **professional-grade techniques** commonly used in the **video game industry**:
+- [Vertex Animation Textures](wiki/Vertex-Animation-Textures): a tool that allows you to bake *animation* data, per vertex, into texture(s).
+- [Object Animation Textures](wiki/Object-Animation-Textures): a tool that allows you to bake *animation* data, per object, into texture(s).
+- [Bone Animation Textures](wiki/Bone-Animation-Textures): a tool that allows you to bake *animation* data, per bone, into texture(s).
+- [Object Attributes Textures](wiki/Object-Attributes-(Pivot-Painter)): a tool that allows you to bake data, per object, into texture(s). Previously known as '**Pivot Painter 2.0**', it has been rebranded due to improvements that offer greater flexibility and potentially open the door to *new workflows*.
+- [Signed Distance Fields](wiki/SDF-Baker): a tool that allows you to bake *signed distance fields*.
+- [Data Baker](wiki/Data-Baker): a tool that allows you to bake various types of data into *UVs, Vertex Colors, or Normals*, offering great flexibility and advanced *bit-packing techniques*.
+- [FFT Ocean Baker](wiki/FFT-Ocean): a tool that streamlines the process of baking Blender's FFT-based ocean modifier into a set of tiling, looping textures containing displacement offsets, normals & peaks. It is considered experimental due to the bake's performance issues.
+
+This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compendium) that provides additional information relevant to all the tools and techniques listed above.
