@@ -38,6 +38,5 @@ This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compend
    - Corrective shapekey: provide shapekey A & B and generate shapekey C so that A+B result in the provided pose
    - Adjacency map (nearest uv boundary)
    - Tangent map (spline interpolation for VAT/BAT/OAT)
-   - Template addon: release a minimalist addon with good file structure and barebone code done
    - Curve SDF
    - Bake 2D Pose in UVs and output lerp curves
