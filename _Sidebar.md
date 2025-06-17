@@ -127,4 +127,4 @@
       - ['Three Smallest'](tech-art-compendium#three-smallest)
    - [Space Switching](tech-art-compendium#space-switching)
    - [Custom/Vertex Interpolators](tech-art-compendium#customvertex-interpolators)
-- [[FFT Ocean]]
+- [[Ocean Baker]]
