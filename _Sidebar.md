@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Glossary]]
+- [[Credits]]
 - [[Vertex Animation Textures]]
    - [Theory](vertex-animation-textures#theory)
    - [What and when for?](vertex-animation-textures#what-and-when-for)
