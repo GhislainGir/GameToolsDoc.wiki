@@ -14,6 +14,8 @@ This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compend
 # RELEASE NOTES
 
 0.1 - Early access
+- Ocean Baker and Object Attributes Baker are on standby
+- All other tools are mostly feature-complete and have passed an initial round of QA.
 
 # TODO
 
