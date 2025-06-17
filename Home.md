@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Logo.png?raw=true" alt="blender game tools"/>
-</p>
-
 Welcome to the **Blender Game Tools** wiki!
 
 This addon packs several **professional-grade techniques** commonly used in the **video game industry**:
