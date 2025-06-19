@@ -197,7 +197,7 @@ Finally, a '*Legacy*' panel allows you to generate an SDF using geometry nodes. 
 The SDF Baker tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the SDF tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/SDF/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Shared/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
