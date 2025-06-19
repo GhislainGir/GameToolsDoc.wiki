@@ -484,7 +484,7 @@ Using the sampled positional and rotational data, the vertex's local position ca
 This setup needs to be repeated for each influencing bone, with the results accumulated to compute the final vertex offset and play the skeletal animation. The normal offset should be added to the original vertex local normal and then normalized.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_ue_06.png?raw=true" alt="bat_ue_06"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_06.png?raw=true" alt="bat_ue_06"/>
 </p>
 
 Keep in mind that all of this is performed in local space—both the position offset and the normal are rotated using the vertex’s local space position and normal. As a result, the final normal typically needs to be transformed to either tangent space or world space—depending on whether the material uses world-space or tangent-space normals—to account for the static mesh's rotation. Meanwhile, the final vertex position offset should be transformed to world space when writing to World Position Offset (WPO) to account for the static mesh's rotation & scale.
@@ -494,7 +494,7 @@ It’s recommended to use a vertex interpolator to move the normal computation f
 It's essential to understand the algorithm's inner workings to make the most of it. You need to know the different ways bone data can be stored in texture(s), and how it must be sampled and processed to accurately reconstruct the skeletal animation. Here's an example using a texture that stores rotational data as a quaternion instead of an axis and angle. The principle, however, is generally the same: retrieve the bone's position in reference pose, apply the rotation (converted from the quaternion to an axis and angle), and then apply the bone offset.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/bat_ue_07.png?raw=true" alt="bat_ue_07"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_07.png?raw=true" alt="bat_ue_07"/>
 </p>
 
 ### Troubleshooting
@@ -520,7 +520,7 @@ It's essential to understand the algorithm's inner workings to make the most of 
 The BAT tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the BAT tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameTools/blob/main/Doc/Images/BAT/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
