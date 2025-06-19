@@ -16,7 +16,7 @@ Furthermore, the **object’s orientation** is baked along with its position. Th
 The OAT tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the OAT tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Shared/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
