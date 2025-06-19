@@ -170,7 +170,7 @@ Here’s an example with a mesh having 4090 vertices, and thus using a 4K-wide s
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_uv_prec_01.png?raw=true" alt="vat_uv_prec_01"/>
 </p>
 
-In such case, you 32-bit float UVs are required (called *full precision UVs in Unreal Engine*). This obviously makes the mesh use [more memory](tech-art-compendium#uv-map-cost-and-count) and should only be enabled if you encounter an issue that you're sure is caused by 16-bit float UVs.
+In such case, 32-bit float UVs are required (called *full precision UVs in Unreal Engine*). This obviously makes the mesh use [more memory](tech-art-compendium#uv-map-cost-and-count) and should only be enabled if you encounter an issue that you're sure is caused by 16-bit float UVs.
 
 Note that using **Nearest sampling** *may* therefore no longer be required, thanks to UVs being much more precisely centered on each texel, greatly reducing any interpolation issues. You may thus still leverage pixel interpolation once more and get frame interpolation for free—assuming the vertex count allows you to pack **one frame per row**! Yay!
 
