@@ -110,7 +110,7 @@ This information is stored in the previously baked **skinning texture**. Each ve
 > [!NOTE]
 > For mechanical skeletal meshes where each vertex is influenced by only one bone, baking and sampling the bone weight is unnecessary, as it can simply be assumed to be 1.0.
 
-Using the bone index, the textures storing the bone transforms can be sampled at the corresponding row to fetch the correct transform for each vertex—row 0 for bone index 0 (typically the root bone), row 1 for bone index 1, and so on—at the line corresponding to the desired animation frame.
+Using the bone index, the textures storing the bone transforms can be sampled at the corresponding column to fetch the correct transform for each vertex—column 0 for bone index 0 (typically the root bone), column 1 for bone index 1, and so on—at the row corresponding to the desired animation frame.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_11.png?raw=true" alt="bat_11"/>
