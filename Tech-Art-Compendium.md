@@ -766,7 +766,7 @@ Each barycentric coordinate is **itself a float with limited precision**. For ex
 
 So what does this have to do with data corruption?
 
-Well, remember that the UVs we’re interpolating contain bit-packed data. Their decimal representations might be huge or tiny, but either way, they don’t carry real-world numeric meaning—they're just encoded bits. Performing any arithmetic on this kind of data, even something as subtle as the tiniest amount f interpolation, alters those bits in unpredictable ways.
+Well, remember that the UVs we’re interpolating contain bit-packed data. Their decimal representations might be huge or tiny, but either way, they don’t carry real-world numeric meaning—they're just encoded bits. Performing any arithmetic on this kind of data, even something as subtle as the tiniest amount of interpolation, alters those bits in unpredictable ways.
 
 As a result, the interpolated UV in the pixel shader will most likely not match the original UV stored in the vertex, even if all three vertices had identical values. The small inaccuracies introduced by the floating-point weights will scramble the packed bits, resulting in corrupted data.
 
@@ -1056,9 +1056,10 @@ GPUs have a limited number of registers for interpolation—32 floats on Shader 
 
 That said, these limitations typically shouldn’t deter you from using vertex interpolators. When used appropriately, the performance and flexibility benefits often far outweigh the costs.
 
-There are usually two main reasons to use a vertex interpolator:
+There are usually three main reasons to use a vertex interpolator:
 - To access data in the pixel shader that isn’t otherwise exposed
 - To offload computation from the pixel shader to the vertex shader for potential performance gains
+- To control what's interpolated
 
 Performance is all about the trade-off between vertex and pixel processing. Imagine a rock displayed at medium distance on a 4K screen. The mesh would cover a large number of pixels—likely far more than the number of vertices it contains. This means any computation done in the pixel shader is repeated many *more* times than if it were done in the vertex shader. In such cases, moving computation from the pixel shader to the vertex shader can lead to a *performance boost*. However, **this isn’t always true**.
 
