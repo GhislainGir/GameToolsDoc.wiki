@@ -464,7 +464,7 @@ Renormalizing weights is actually an inexpensive and quite straightforward proce
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_03.png?raw=true" alt="bat_ue_03"/>
 </p>
 
-Next, the animation textures that store the bone transforms need to be sampled to retrieve the animation data. The row to sample corresponds to the bone index, while the line to sample corresponds to the frame. Determining which frame to access is often a function of time, or it may be provided by external systems such as Niagara—so the exact implementation can vary. Here’s one possible approach that allows you to isolate a specific clip within the baked frames.
+Next, the animation textures that store the bone transforms need to be sampled to retrieve the animation data. The column to sample corresponds to the bone index, while the row to sample corresponds to the frame. Determining which frame to access is often a function of time, or it may be provided by external systems such as Niagara—so the exact implementation can vary. Here’s one possible approach that allows you to isolate a specific clip within the baked frames.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_ue_04.png?raw=true" alt="bat_ue_04"/>
