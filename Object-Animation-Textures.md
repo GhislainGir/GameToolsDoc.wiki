@@ -1,10 +1,12 @@
-**Object animation texture** (OAT) is a process almost identical to **vertex animation texture** (*VAT*). However, it makes *one assumption* that opens the door to a whole new way of thinking: **vertices that are part of the same object all move similarly**.
+**Object Animation Texture** (*OAT*) is a technique very similar to **Bone Animation Texture** (*BAT*), and to a lesser extent, **Vertex Animation Texture** (*VAT*). *OAT* is based on a single key assumption that opens the door to a new way of thinking: vertices belonging to the same object move in a similar way.
 
 # Theory
 
-Instead of baking the offset and normal data for each vertex at every frame, which would result in a *lot of duplicated data if this assumption holds true*, **the position of the object itself is baked instead**. All vertices that are part of the same mesh point to the same texel, and similar UV scrolling techniques as *VATs* can be used to play the object animation. This, of course, supports multiple objects, just as *VATs* support multiple vertices.
+Instead of baking offset and normal data for each vertex at every frame—which would result in a lot of duplicated data if the assumption holds true—OAT bakes the transform of the object itself. All vertices of a given mesh point to the same texel, and VAT-style UV scrolling can be used to play back the object animation. This approach naturally supports multiple objects, just as VAT supports multiple vertices.
 
-Furthermore, the **object’s orientation** is baked along with its position. Therefore, the vertices can be translated to follow the object’s initial trajectory, while also being rotated around the object’s position to play the object’s rotation. This involves baking a *quaternion*, which can be packed into a single float using the '*[smallest three](#compendium)*' packing method. As a result, a single, very low-resolution 32-bit RGBA *HDR* texture can be used to store the object’s position in the RGB channels and its orientation in the alpha channel, making it an extremely efficient method for playing vertex animation at the object level. Scaling can also be baked and applied in the vertex shader.
+Conceptually, this is similar to BAT, as if all vertices were skinned to a single bone—like a rigid, mechanical mesh. OAT removes the need for an armature, bones, and the indirection of sampling a skinning texture to locate the correct texel storing a bone transform. Instead, the object's transforms are baked directly into a texel within one or more textures, and all mesh vertices directly reference this texel via their UVs.
+
+Multiple textures can be used to store position, rotation, scale, and other data. Reconstructing the object’s animation is conceptually similar to reconstructing skeletal animation using BAT. The object must first be rotated (and possibly scaled) around its pivot point, and then the positional offset is applied. Typically, the first baked frame contains absolute data representing the object’s rest pose in world or local space, while the following frames store relative transforms to move the object into its animated pose.
 
 # Documentation
 
