@@ -1,3 +1,7 @@
+<p align="center">
+   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_preview.gif?raw=true" alt="oat_preview"/>
+</p>
+
 **Object Animation Texture** (*OAT*) is a technique very similar to **Bone Animation Texture** (*BAT*), and to a lesser extent, **Vertex Animation Texture** (*VAT*). *OAT* is based on a single key assumption that opens the door to a new way of thinking: vertices belonging to the same object move in a similar way.
 
 # Theory
@@ -16,8 +20,218 @@ The *VAT* and *BAT* articles provide more detailed information, along with impor
 
 # Documentation
 
-> [!Warning]
-> OAT is still being worked on and isn't yet available
+The *OAT* tool lets you bake vertex animation textures using **two different modes**. Before we dive into those, let's quickly go over the *common options and panels*.
+
+## Panel - Frames
+
+A panel called 'Frames' lets you customize how the **frame range** and **reference frame** are set.
+
+- The **NLA** mode allows the tool to automatically derive the animation range based on the NLA tracks of the armature.
+- The **Scene** mode uses the scene’s current frame settings: start, end, and step.
+- The **Custom** mode lets you specify a custom animation range and step.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_frames.png?raw=true" alt="oat_panel_frames"/>
+</p>
+
+Not much needs to be said about the **Scene** and **Custom** modes, but the **NLA** mode offers additional features and comes with extra constraints.
+
+When using the NLA mode, objects must all have an NLA track, which in turn must contain **NLA strips**.
+
+The NLA mode also allows you to add **[padding](Vertex-Animation-Textures#packing-interpolation-padding--resolution)** in between clips. It also allows you to specify a list of NLA clips to exclude when determining the frame range. This can be useful when providing a specific frame of reference (base pose) using a NLA clip, clip that would otherwise need to be excluded from the bake.
+
+Also, when using the **NLA** mode, the step setting may be applied differently:
+- Global: Bakes every nth frame across the entire animation
+- NLA Clip: Bakes every nth frame, starting from the start frame of each clip.
+
+> [!IMPORTANT]
+> Clips that are looping should likely be clipped to remove the duplicated start and end frames. It’s also recommended to separate each clip by one frame; otherwise, the end frame of one clip will be replaced by the start frame of the next.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_add_clip.gif?raw=true" alt="oat_add_clip"/>
+</p>
+
+> [!NOTE]
+> NLA tracks will be scanned *regardless of the mode used* in order to extract animation information that may be useful when baking a *OAT* for use in a state machine. It may be important to know when each NLA clip starts and ends, etc. Note that their start/end range will be clamped to the specified start/end. This has no impact on the bake whatsoever and is purely informative.
+
+> [!IMPORTANT]
+> You may adjust *Blender*'s scene frame rate settings and scale your animations to baking smoother animations (at the cost of baking more frames, resulting in heavier *OAT*s).
+
+## Panel - Textures
+
+A panel called '*Textures*' lets you customize several options related to generating and exporting the **object animation texture(s)**.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_01.png?raw=true" alt="oat_panel_tex_01"/>
+</p>
+
+- **Max Width**: Maximum allowed texture width. Exceeding this may cancel the bake.
+- **Max Height**: Maximum allowed texture height. Exceeding this may cancel the bake.
+- **Power of Two**: Force textures to be power-of-two sizes. Not recommended, as non-power-of-two textures ensure tight packing and are widely supported
+- **Square**: Force texture width and height to be equal if 'Power of Two' is enabled. Typically unnecessary, but provided as an option for specific use cases
+- **Mode**: Control how frames are arranged in the texture when there's extra space (underflow) or not enough space (overflow). Underflow occurs when the number of objects per frame is less than the image width, causing gaps at the end of the line ('Power of Two' might cause this). Overflow happens when there are too many objects for a single line, and the data is spread across multiple lines, possibly leaving gaps. This setting determines how to handle these empty spaces
+
+**Textures** can be added to or removed from a list, with each texture requiring a unique name (this includes textures listed in the *Animation Data* panel—more on that below).
+
+## Panel - Textures: Export
+
+A panel called '*Export*', located in the '*Textures*' panel, lets you customize how the generated textures (skinning & animation) are exported, if exported at all.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_export.png?raw=true" alt="oat_panel_tex_export"/>
+</p>
+
+- **Export**: Enable to export the generated textures to an EXR file upon bake completion
+   - **Export|Filename**: Name for the texture file (without the .exr extension). <BakeName> is a placeholder tag that can be used to be replaced with the object's name. <TextureName> is a placeholder tag that can be used to be replaced with the texture's custom name
+   - **Export|Path**: Texture file path, excluding the file name. The path is relative to the Blender file if saved, or absolute otherwise
+      - **Export|Advanced|Override**: Enable to override any existing .exr file
+
+## Panel - Mesh
+
+A panel called '*Mesh*' lets you customize several options related to generating & exporting the baked mesh.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_mesh.png?raw=true" alt="oat_panel_mesh"/>
+</p>
+
+- **Origin**: Optional object to use as the baking origin instead of the world origin. It takes into account the object's location, rotation, and scale, which may lead to unexpected results. For this reason, it's considered experimental, but it might be useful in rare cases
+- **Scale**: Scale factor for the baked offsets/positions. This compensates for Blender's default unit (1 meter) and aligns with the target application's unit system. A default factor of 100 is used to convert from meters to centimeters, Unreal's default unit
+- **Invert X/Y/Z**: Invert the world X/Y/Z axis (Y set to True for Unreal Engine compatibility)
+- **Name**: Name of the baked object
+- **Materials**: Enable to copy materials
+- **Property**: Custom property name for the custom source feature (to query data from an object targeted using a data-block custom property in an object)
+   - **Previz|Anim**: Enable to add a geometry node modifier to the baked mesh for previewing baked offsets and normals after bake completion (DISABLED for now)
+   - **Previz|Bounds**: Enable to display the animation bounds after bake completion
+   - **UV|Name**: Name of the UVMap to be created or used for baking mesh UVs
+   - **UV|Invert V**: Invert the V axis of the UVMap and flip the OAT texture(s) upside down. Typically True for exporting to Unreal Engine or DirectX apps, False for Unity or OpenGL apps
+- **Export**: Enable to export the generated mesh to an FBX file upon bake completion
+   - **Export|Name**: Name for the exported FBX file (without the .fbx extension). <ObjectName> is a placeholder tag that can be used to be replaced with the object's name
+   - **Export|Path**: File path for the exported FBX, excluding the file name. The path is relative to the Blender file if saved, or absolute otherwise
+   - **Export|Advanced|Override**: Enable to override any existing .fbx file
+
+## Panel - XML
+
+A panel called '*XML*' lets you customize the export options for the XML file.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_xml.png?raw=true" alt="oat_panel_xml"/>
+</p>
+
+- **Export**: Enable to export an XML file containing information about the bake process (recommended)
+   - **Export|Mode**: Select how the XML file name and path are generated
+      - **Mesh Path**: Use the same FBX file name and path for the XML file. Defaults to 'Custom' if mesh is not exported
+      - **Custom Path**: Specify a custom XML file name and path
+   - **Export|Filename**: Name for the exported XML file (without the .xml extension)
+   - **Export|Path**: Path for the exported XML file, excluding the file name. The path is relative to the Blender file if saved, or absolute otherwise
+   - **Export|Override**: Enable to override any existing .xml file
+
+## Bake - Simulation
+
+The first step is to list the transforms you want to bake from the objects. Simply click the '+' icon in the '*Textures*' panel to create a new texture. 
+
+> [!IMPORTANT]
+> Each texture must have a unique name! You can rename a texture by double-clicking it or using the exposed 'Name' property.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_01.png?raw=true" alt="oat_panel_tex_01"/>
+</p>
+
+Then, configure what to store in the red channel. We'll assume most users will follow the common *OAT* approach: storing XYZ position in the RGB channels of one texture, and axis-angle rotation in the RGBA channels of a second texture. To start, set the red channel to Position to store the X component. Then the green channel to Position to store the Y component, and the blue channel to store the Z component.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_02.png?raw=true" alt="oat_panel_tex_02"/>
+</p>
+
+Replicate the process to the objects' rotation as an axis & angle in a second texture.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_03.png?raw=true" alt="oat_panel_tex_03"/>
+</p>
+
+Most data types can be remapped to the [0:1] range using the '*Remap*' feature, allowing them to be stored in 8-bit textures—provided you're aware of the limitations that come with lower precision. When reading this data back from the texture, it must be remapped to its original [min:max] range using the reported offset and range values.
+
+The tool also allows you to swizzle world axes to account for coordinate system differences between Blender and your target application.
+
+As a final step, review the settings in the Mesh panel. You may need to invert certain world axes to match your target application, or flip the UV's V axis.
+
+Once everything is set, click Bake—and voilà!
+
+## Bake - Result
+
+The bake should generate a new mesh object, with the skinning & animation image(s) saved within the Blender file.
+
+### UVMap
+
+It's a good idea to check the generated mesh's vertex-to-texel UV map. Each vertex should be centered on a unique texel in the first row of pixels, and the number of rows should match the configuration used for the bake.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_result_uv.png?raw=true" alt="bat_bake_result_uv"/>
+</p>
+
+### Visualization
+
+This feature has not been implemented yet, but it’s expected to eventually allow you to visualize the bake directly in Blender.
+
+### Mesh
+
+Simply import the .fbx into your game engine. In *Unreal Engine*, you may want to check the following import options. 
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_mesh_import.png?raw=true" alt="bat_mesh_import"/>
+</p>
+
+> [!NOTE]
+> If it wasn’t automatically exported, you’ll need to manually export the generated mesh to .fbx. Blender’s default export settings should work fine.
+
+You'll also probably want to tweak the mesh's [bounds](https://github.com/GhislainGir/BlenderGameToolsDoc/wiki/tech-art-compendium#bounds) using the info stated in the 'report' panel and/or XML file.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_mesh_offset.png?raw=true" alt="bat_bake_mesh_offset"/>
+</p>
+
+> [!Important]
+> Special care must be taken when reading the offset value, as it depends on the 'Scale' bake setting and how the Blender scene units are configured. Most game engines, including *Unreal Engine*, provide ways to visualize a mesh's bounds, so it’s usually quite clear if a multiplier needs to be applied when setting the bounds offset.
+
+### Textures
+
+Simply import the .exr textures into your game engine.
+
+Each may need to be compressed in different formats:
+- Uncompressed 8-bit RGBA: Unlikely, but possible if data was remapped to the [0:1] range and you're aware of the limitations of working within the 8-bit range.
+- Uncompressed 16-bit HDR: Likely the best choice for most use cases. This however exclude texture(s) storing an XYZW quaternion bit-packed into a single 32-bit float.
+- Uncompressed 32-bit HDR: *BAT*s are unlikely to require 32-bit HDR textures, unless the texture stores an XYZW quaternion bit-packed into a single float. Most bone-related data—such as indices, weights, and transforms—can typically be represented accurately enough with 16-bit precision.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_tex.png?raw=true" alt="bat_bake_tex"/>
+</p>
+
+For skinning textures that store indices and weights, *Nearest sampling* is required to prevent pixel interpolation. Each element must sample a specific texel, and any blending with neighboring data can corrupt the result. This *may* also be the cause for animation textures, except in a few cases where pixel interpolation can be used without artifacts to achieve frame interpolation for free, as discussed in this article.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_texture_filter_small.png?raw=true" alt="bat_texture_filter_small"/>
+</p>
+
+> [!NOTE]
+> If the textures weren’t automatically exported, you’ll need to manually export them as .exr using the following settings.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_export_img_settings.png?raw=true" alt="bat_export_img_settings"/>
+</p>
+
+### Report
+
+Once a bake is attempted, a report panel will appear in the '*BAT Baker*' main panel, providing valuable insights into the baked information.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_report.png?raw=true" alt="bat_panel_report"/>
+</p>
+
+- **Export**: Exports the report to an XML file following the XML export settings.
+- **Clear**: Clears the report. This may be useful as the report holds pointers to the baked object(s), which will make them persist in the Blender file even though they are later deleted.
+
+This panel provides global information about the bake that won’t be covered in detail in this documentation to avoid unnecessary clutter, as most of the information should be self-explanatory. Just make sure you’re aware of the coordinate system used by both Blender and your target application, so you can account for differences in world axes, UV orientation, and world scale.
+
+For data that has been remapped to the [0:1] range for potential storage in 8-bit RGBA texture(s), it must be converted back to its original [-min:max] range using the reported 'offset' and 'range' values: $(value * range) + offset$. This information is still displayed—though grayed out—for values that have not been remapped to the [0, 1] range, serving purely as a reference.
 
 ## Presets
 
