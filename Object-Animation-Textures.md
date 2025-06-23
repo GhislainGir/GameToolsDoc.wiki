@@ -20,7 +20,7 @@ The *VAT* and *BAT* articles provide more detailed information, along with impor
 
 # Documentation
 
-The *OAT* tool lets you bake vertex animation textures using **two different modes**. Before we dive into those, let's quickly go over the *common options and panels*.
+The process of baking *Object Animation Textures* should be really straightforward for most use cases. But before we dive in, let’s quickly review the common options and panels.
 
 ## Panel - Frames
 
