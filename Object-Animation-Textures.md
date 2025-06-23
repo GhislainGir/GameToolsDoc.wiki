@@ -26,7 +26,7 @@ The process of baking *Object Animation Textures* should be really straightforwa
 
 A panel called 'Frames' lets you customize how the **frame range** and **reference frame** are set.
 
-- The **NLA** mode allows the tool to automatically derive the animation range based on the NLA tracks of the armature.
+- The **NLA** mode allows the tool to automatically derive the animation range based on the NLA tracks of the object(s).
 - The **Scene** mode uses the scene’s current frame settings: start, end, and step.
 - The **Custom** mode lets you specify a custom animation range and step.
 
