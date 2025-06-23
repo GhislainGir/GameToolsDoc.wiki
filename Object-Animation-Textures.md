@@ -2,15 +2,17 @@
 
 # Theory
 
-Instead of baking offset and normal data for each vertex at every frame—which would result in a lot of duplicated data if the assumption holds true—*OAT* bakes the transform of the object itself. All vertices of a given mesh point to the same texel, and *VAT*-style UV scrolling can be used to play back the object animation. This approach naturally supports multiple objects, just as *VAT* supports multiple vertices.
+Instead of baking offset and normal data for each vertex at every frame—which **would result in a lot of duplicated data if the assumption holds true**—*OAT* bakes the **transform of the object itself**. All vertices of a given mesh point to the same texel, and *VAT*-style UV scrolling can be used to play back the object animation. This approach naturally supports multiple objects, just as *VAT* supports multiple vertices.
 
-Conceptually, this is similar to *BAT*, as if all vertices were skinned to a single bone—like a rigid, mechanical mesh. *OAT* removes the need for an armature, bones, and the indirection of sampling a skinning texture to locate the correct texel storing a bone transform. Instead, the object's transforms are baked directly into a texel within one or more textures, and all mesh vertices directly reference this texel via their UVs.
+Conceptually, this is similar to *BAT*, as if all vertices were **skinned to a single bone**—like a rigid, mechanical mesh. *OAT* removes the need for an armature, bones, and the indirection of sampling a skinning texture to locate the correct texel storing a bone transform. Instead, the object's transforms are baked directly into a texel within one or more textures, and all mesh vertices directly reference this texel via their UVs.
 
-Multiple textures can be used to store position, rotation, scale, and other data. Reconstructing the object’s animation is conceptually similar to reconstructing skeletal animation using *BAT*. The object must first be rotated (and possibly scaled) around its pivot point, and then the positional offset is applied. Typically, the first baked frame contains absolute data representing the object’s rest pose in world or local space, while the following frames store relative transforms to move the object into its animated pose.
+Multiple textures can be used to store position, rotation, scale, and other data. Reconstructing the object’s animation is **conceptually similar to reconstructing skeletal animation** using *BAT*. The object must **first be rotated (and possibly scaled) around its pivot point**, and then the **positional offset is applied**. Typically, the first baked frame contains **absolute data** representing the object’s rest pose in world or local space, while the following frames store **relative transforms** to move the object into its animated pose.
 
-The main advantage of this technique is that it's both efficient and memory-friendly. Baking 200 frames for 200 objects results in a 200×200 texture which, when using 32-bit floats, can store both position data and rotation data (for example, as a bit-packed quaternion) in just around 160 kilobytes. Playing back the animation only requires two texture samples: one to retrieve the reference position and another to get the position and rotation for the current frame—making it very lightweight to perform.
+The main advantage of this technique is that it's both efficient and memory-friendly. Baking 200 frames for 200 objects results in a 200×200 texture which, when using 32-bit floats, can store both position data and rotation data (for example, as a bit-packed quaternion) in just around **160 kilobytes**. Playing back the animation only requires **two texture samples**: one to retrieve the reference position and another to get the position and rotation for the current frame—making it very lightweight to perform.
 
-The downside of this technique is its rigidity. It can only capture motion at the object level. Since only a single data point is baked per object, the objects themselves cannot be deformed. The *VAT* and *BAT* articles provide more detailed information, along with important considerations and potential pitfalls to be aware of.
+The downside of this technique is its **rigidity**. It can only capture motion at the **object level**. Since only a single data point is baked per object, the objects themselves cannot be deformed.
+
+The *VAT* and *BAT* articles provide more detailed information, along with important considerations and potential pitfalls to be aware of.
 
 # Documentation
 
