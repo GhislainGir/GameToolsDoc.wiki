@@ -2,11 +2,11 @@
 
 # Theory
 
-Instead of baking offset and normal data for each vertex at every frame—which would result in a lot of duplicated data if the assumption holds true—OAT bakes the transform of the object itself. All vertices of a given mesh point to the same texel, and VAT-style UV scrolling can be used to play back the object animation. This approach naturally supports multiple objects, just as VAT supports multiple vertices.
+Instead of baking offset and normal data for each vertex at every frame—which would result in a lot of duplicated data if the assumption holds true—*OAT* bakes the transform of the object itself. All vertices of a given mesh point to the same texel, and *VAT*-style UV scrolling can be used to play back the object animation. This approach naturally supports multiple objects, just as *VAT* supports multiple vertices.
 
-Conceptually, this is similar to BAT, as if all vertices were skinned to a single bone—like a rigid, mechanical mesh. OAT removes the need for an armature, bones, and the indirection of sampling a skinning texture to locate the correct texel storing a bone transform. Instead, the object's transforms are baked directly into a texel within one or more textures, and all mesh vertices directly reference this texel via their UVs.
+Conceptually, this is similar to *BAT*, as if all vertices were skinned to a single bone—like a rigid, mechanical mesh. *OAT* removes the need for an armature, bones, and the indirection of sampling a skinning texture to locate the correct texel storing a bone transform. Instead, the object's transforms are baked directly into a texel within one or more textures, and all mesh vertices directly reference this texel via their UVs.
 
-Multiple textures can be used to store position, rotation, scale, and other data. Reconstructing the object’s animation is conceptually similar to reconstructing skeletal animation using BAT. The object must first be rotated (and possibly scaled) around its pivot point, and then the positional offset is applied. Typically, the first baked frame contains absolute data representing the object’s rest pose in world or local space, while the following frames store relative transforms to move the object into its animated pose.
+Multiple textures can be used to store position, rotation, scale, and other data. Reconstructing the object’s animation is conceptually similar to reconstructing skeletal animation using *BAT*. The object must first be rotated (and possibly scaled) around its pivot point, and then the positional offset is applied. Typically, the first baked frame contains absolute data representing the object’s rest pose in world or local space, while the following frames store relative transforms to move the object into its animated pose.
 
 # Documentation
 
