@@ -45,7 +45,7 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 - NLA Clip: Bakes every nth frame, starting from the start frame of each clip.
 
 > [!IMPORTANT]
-> Clips that are looping should likely be clipped to remove the duplicated start and end frames. It’s also recommended to separate each clip by one frame; otherwise, the end frame of one clip will be replaced by the start frame of the next.
+> Clips that are looping should likely be clipped to remove the duplicated start and end frames. It’s also recommended to separate each clip by one frame; otherwise, the end frame of one clip will be replaced by the start frame of the next. The gif below illustrates this process using an armature—irrelevant for OATs—but the same principle applies to objects.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_add_clip.gif?raw=true" alt="oat_add_clip"/>
