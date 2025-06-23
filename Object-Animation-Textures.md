@@ -127,7 +127,7 @@ A panel called '*XML*' lets you customize the export options for the XML file.
 
 ## Bake - Simulation
 
-The first step is to list the transforms you want to bake from the objects. Simply click the '+' icon in the '*Textures*' panel to create a new texture. 
+The first step is to list the transforms you want to bake from the objects. Simply click the '+' icon in the Textures panel to create a new texture.
 
 > [!IMPORTANT]
 > Each texture must have a unique name! You can rename a texture by double-clicking it or using the exposed 'Name' property.
@@ -136,13 +136,13 @@ The first step is to list the transforms you want to bake from the objects. Simp
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_01.png?raw=true" alt="oat_tex_01"/>
 </p>
 
-Then, configure what to store in the red channel. We'll assume most users will follow the common *OAT* approach: storing XYZ position in the RGB channels of one texture, and axis-angle rotation in the RGBA channels of a second texture. To start, set the red channel to Position to store the X component. Then the green channel to Position to store the Y component, and the blue channel to store the Z component.
+Next, configure what to store in the red channel. We'll assume most users will follow the common *OAT* approach: storing XYZ position in the RGB channels of one texture, and axis-angle rotation in the RGBA channels of a second texture. Start by setting the red channel to Position to store the X component, then set the green channel to Position for the Y component, and the blue channel to Position for the Z component.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_02.png?raw=true" alt="oat_tex_02"/>
 </p>
 
-Replicate the process to the objects' rotation as an axis & angle in a second texture.
+Repeat the process for the objects' rotation, storing the axis and angle in a second texture.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_03.png?raw=true" alt="oat_tex_03"/>
