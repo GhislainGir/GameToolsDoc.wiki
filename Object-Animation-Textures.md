@@ -62,7 +62,7 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 A panel called '*Textures*' lets you customize several options related to generating and exporting the **object animation texture(s)**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_01.png?raw=true" alt="oat_panel_tex_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_01.png?raw=true" alt="oat_tex_01"/>
 </p>
 
 - **Max Width**: Maximum allowed texture width. Exceeding this may cancel the bake.
@@ -133,19 +133,19 @@ The first step is to list the transforms you want to bake from the objects. Simp
 > Each texture must have a unique name! You can rename a texture by double-clicking it or using the exposed 'Name' property.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_01.png?raw=true" alt="oat_panel_tex_01"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_01.png?raw=true" alt="oat_tex_01"/>
 </p>
 
 Then, configure what to store in the red channel. We'll assume most users will follow the common *OAT* approach: storing XYZ position in the RGB channels of one texture, and axis-angle rotation in the RGBA channels of a second texture. To start, set the red channel to Position to store the X component. Then the green channel to Position to store the Y component, and the blue channel to store the Z component.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_02.png?raw=true" alt="oat_panel_tex_02"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_02.png?raw=true" alt="oat_tex_02"/>
 </p>
 
 Replicate the process to the objects' rotation as an axis & angle in a second texture.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_03.png?raw=true" alt="oat_panel_tex_03"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_03.png?raw=true" alt="oat_tex_03"/>
 </p>
 
 Most data types can be remapped to the [0:1] range using the '*Remap*' feature, allowing them to be stored in 8-bit textures—provided you're aware of the limitations that come with lower precision. When reading this data back from the texture, it must be remapped to its original [min:max] range using the reported offset and range values.
