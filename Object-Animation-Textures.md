@@ -233,6 +233,33 @@ This panel provides global information about the bake that won’t be covered in
 
 For data that has been remapped to the [0:1] range for potential storage in 8-bit RGBA texture(s), it must be converted back to its original [-min:max] range using the reported 'offset' and 'range' values: $(value * range) + offset$. This information is still displayed—though grayed out—for values that have not been remapped to the [0, 1] range, serving purely as a reference.
 
+### Unreal Engine
+
+
+
+### XML
+
+The report can be exported to XML, which may potentially be used to automate the import process in a game engine through a custom importer that parses this file.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_xml.png?raw=true" alt="vat_xml"/>
+</p>
+
+### Troubleshooting
+
+*Many things* can go south with OATs. Here are some things to look out for.
+
+- Double-check that the differences between Blender’s coordinate systems and those of your target application have been properly accounted for:
+   - Blender’s world axes are +X+Y+Z, while Unreal Engine’s world axes are +X-Y+Z.
+   - Blender uses OpenGL, meaning UV(0.0) is at the bottom-left corner, whereas Unreal Engine uses DirectX, where UV(0,0) is at the top-left corner.
+   - Blender’s default unit is 1 meter (though it can be adjusted), while Unreal Engine’s default unit is 1 centimeter, so a scale factor may need to be applied.
+- Try 32-bit UVs in your targeted application if you think the issue you experience is related to 16-bit UVs imprecision.
+- Double check the texture compression settings in your targeted application. Try uncompressed 32-bit HDR textures first, then see if 16-bit HDR textures lead to no visible differences. RGBA8 *may* be an option if you know what you're doing.
+- Double check the texture sampling settings in your targeted application. Nearest sampling is almost always recommended if not mandatory. Use linear pixel interpolation at your own risk.
+- Double check the generated mesh OAT UVs are laid out as expected and that you do sample the OAT texture according to the packing mode. Single-row-per-frame or Multiple-row-per-frame. Continuous packing mode is considered experimental, use at your own risk.
+- Ensure OAT UVs are not overriden in your targeted application by lightmap UVs or any other process automated during mesh import.
+- Disable any geometry-related optimization features in your game engine initially. This includes virtualized geometry systems like UE's Nanite, which may need to be deactivated both project-wide and on a per-asset basis.
+
 ## Presets
 
 The OAT tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the OAT tool header.
