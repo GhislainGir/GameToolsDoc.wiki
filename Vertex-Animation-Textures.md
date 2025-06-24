@@ -600,7 +600,6 @@ The report can be exported to XML, which may potentially be used to automate the
    - Blender’s world axes are +X+Y+Z, while Unreal Engine’s world axes are +X-Y+Z.
    - Blender uses OpenGL, meaning UV(0.0) is at the bottom-left corner, whereas Unreal Engine uses DirectX, where UV(0,0) is at the top-left corner.
    - Blender’s default unit is 1 meter (though it can be adjusted), while Unreal Engine’s default unit is 1 centimeter, so a scale factor may need to be applied.
-- Ensure the bake works correctly in Blender first, using the automatically generated GeoNodes-based pre-visualization mode.
 - Try 32-bit UVs in your targeted application if you think the issue you experience is related to 16-bit UVs imprecision.
 - Double check the texture compression settings in your targeted application. Try uncompressed 32-bit HDR textures first, then see if 16-bit HDR textures lead to no visible differences. RGBA8 *may* be an option if you know what you're doing.
 - Double check the texture sampling settings in your targeted application. Nearest sampling is almost always recommended if not mandatory. Use linear pixel interpolation at your own risk.
