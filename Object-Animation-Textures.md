@@ -154,11 +154,25 @@ The tool also allows you to swizzle world axes to account for coordinate system 
 
 As a final step, review the settings in the Mesh panel. You may need to invert certain world axes to match your target application, or flip the UV's V axis.
 
-Once everything is set, click Bake—and voilà!
+Next, set up your simulation however you like. I’ll keep it simple—with a stack of cubes falling onto a plane.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_sim.png?raw=true" alt="oat_bake_sim"/>
+</p>
+
+Once everything is set up, specify the frame range—either using a custom range or the scene range—click Bake, and voilà!
+
+## Bake - Animation
+
+Baking an animation is just as simple. Set up the textures the same way as described in the Simulation section. Then, animate your objects using keyframes, and make sure each one has an NLA track. Voilà, the animation are ready to be baked!
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_anim.png?raw=true" alt="oat_bake_anim"/>
+</p>
 
 ## Bake - Result
 
-The bake should generate a new mesh object, with the skinning & animation image(s) saved within the Blender file.
+The bake should generate a new mesh object, with the object animation image(s) saved within the Blender file.
 
 ### UVMap
 
