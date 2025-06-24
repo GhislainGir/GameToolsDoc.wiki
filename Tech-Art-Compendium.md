@@ -1087,7 +1087,7 @@ Another example is the **PixelNormalWS** node which, as the name suggests, provi
 > [!NOTE]
 > Obviously, you can't use a vertex interpolator inside a vertex shader (WPO). The pixel shader is executed much later than the vertex shader, and the rendering pipeline flows in one direction—so a vertex can't rely on pixel interpolation. It simply doesn't make sense.
 
-The Vertex Interpolator node is often referenced in Unreal Engine’s documentation and various tutorials as a way to simplify the now-deprecated method of using custom UVs to perform computations in the vertex shader and store the results in UV channels for the pixel shader to interpolate. Both methods are still valid today and are not mutually exclusive. Vertex Interpolators and custom UVs both go through the same fixed-function interpolation stage and use registers, but Vertex Interpolators do not 'use' custom UVs. You still retain access to all 8 UV sets as usual.
+The Vertex Interpolator node is often referenced in Unreal Engine’s documentation and various tutorials as a way to simplify the now-deprecated method of using custom UVs to perform computations in the vertex shader and store the results in UV channels for the pixel shader to interpolate. Both methods are still valid today and are not mutually exclusive. Vertex Interpolators and custom UVs both go through the same fixed-function interpolation stage and use registers, but Vertex Interpolators do not 'use' custom UVs. You still retain access to all 8 UV sets as usual, as far as I know.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_custom_uv.png?raw=true" alt="vertex_interp_custom_uv"/>
