@@ -165,7 +165,7 @@ The bake should generate a new mesh object, with the skinning & animation image(
 It's a good idea to check the generated mesh's vertex-to-texel UV map. Each vertex should be centered on a unique texel in the first row of pixels, and the number of rows should match the configuration used for the bake.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_result_uv.png?raw=true" alt="bat_bake_result_uv"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_result_uv.png?raw=true" alt="oat_bake_result_uv"/>
 </p>
 
 ### Visualization
@@ -177,7 +177,7 @@ This feature has not been implemented yet, but it’s expected to eventually all
 Simply import the .fbx into your game engine. In *Unreal Engine*, you may want to check the following import options. 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_mesh_import.png?raw=true" alt="bat_mesh_import"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_mesh_import.png?raw=true" alt="oat_mesh_import"/>
 </p>
 
 > [!NOTE]
@@ -186,7 +186,7 @@ Simply import the .fbx into your game engine. In *Unreal Engine*, you may want t
 You'll also probably want to tweak the mesh's [bounds](https://github.com/GhislainGir/BlenderGameToolsDoc/wiki/tech-art-compendium#bounds) using the info stated in the 'report' panel and/or XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_mesh_offset.png?raw=true" alt="bat_bake_mesh_offset"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_result_mesh_bounds.png?raw=true" alt="oat_bake_result_mesh_bounds"/>
 </p>
 
 > [!Important]
@@ -199,31 +199,31 @@ Simply import the .exr textures into your game engine.
 Each may need to be compressed in different formats:
 - Uncompressed 8-bit RGBA: Unlikely, but possible if data was remapped to the [0:1] range and you're aware of the limitations of working within the 8-bit range.
 - Uncompressed 16-bit HDR: Likely the best choice for most use cases. This however exclude texture(s) storing an XYZW quaternion bit-packed into a single 32-bit float.
-- Uncompressed 32-bit HDR: *BAT*s are unlikely to require 32-bit HDR textures, unless the texture stores an XYZW quaternion bit-packed into a single float. Most bone-related data—such as indices, weights, and transforms—can typically be represented accurately enough with 16-bit precision.
+- Uncompressed 32-bit HDR: *BAT*s are unlikely to require 32-bit HDR textures, unless the texture stores an XYZW quaternion bit-packed into a single float. Most object-related data—such as position, rotation, and scale—can typically be represented accurately enough with 16-bit precision.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_bake_tex.png?raw=true" alt="bat_bake_tex"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_tex.png?raw=true" alt="oat_bake_tex"/>
 </p>
 
-For skinning textures that store indices and weights, *Nearest sampling* is required to prevent pixel interpolation. Each element must sample a specific texel, and any blending with neighboring data can corrupt the result. This *may* also be the cause for animation textures, except in a few cases where pixel interpolation can be used without artifacts to achieve frame interpolation for free, as discussed in this article.
+If you're packing object data across multiple rows or using the experimental '*Continuous*' mode, **Nearest sampling** is required to prevent pixel interpolation. This may also apply even when stacking single rows of data, as some types—such as axis and angle, or quaternions (especially when bit-packed)—cannot be safely interpolated.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_texture_filter_small.png?raw=true" alt="bat_texture_filter_small"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_texture_filter_small.png?raw=true" alt="oat_texture_filter_small"/>
 </p>
 
 > [!NOTE]
 > If the textures weren’t automatically exported, you’ll need to manually export them as .exr using the following settings.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_export_img_settings.png?raw=true" alt="bat_export_img_settings"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_export_img_settings.png?raw=true" alt="oat_export_img_settings"/>
 </p>
 
 ### Report
 
-Once a bake is attempted, a report panel will appear in the '*BAT Baker*' main panel, providing valuable insights into the baked information.
+Once a bake is attempted, a report panel will appear in the '*OAT Baker*' main panel, providing valuable insights into the baked information.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/BAT/bat_panel_report.png?raw=true" alt="bat_panel_report"/>
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_report.png?raw=true" alt="oat_panel_report"/>
 </p>
 
 - **Export**: Exports the report to an XML file following the XML export settings.
