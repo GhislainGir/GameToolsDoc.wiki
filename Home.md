@@ -16,15 +16,24 @@ This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compend
 
 # RELEASE NOTES
 
+0.2 - Object Attributes Baker
+- New: Object Attributes Baker is live. Documentation & content examples were added
+- New: Data Baker can now bake quaternions
+- New: Data Baker can make use of a custom property for each object to target another object
+- Fix: Data Baker data layer feature couldn't target a layer that was above the selected layer when initially below it, and vice versa.
+- Fix: Reduced precision of the bit-packed quaternion algorithm by 1 bit to prevent generating NaNs, which is troublesome even when exporting to .exr files. This isn't ideal but the change in precision shouldn't be noticeable.
+- Fix: Object Attributes not reporting quaternion custom order in XML file
+- Fix: Object Attributes had an erroneous property description mentioning VAT
+- Fix: BAT has an extra safety check for generating UVs
+- Fix: BAT not properly checking for uniquely named textures
+- Fix: BAT not accounting for ref_frame_padding when reporting number of padded frames
+- Various code clean up & property descriptions
+
 0.1 - Early access
 - Ocean Baker and Object Attributes Baker are on standby
 - All other tools are mostly feature-complete and have passed an initial round of QA.
 
 # TODO
-
-- Object Animation Textures
-   - Implement it
-   - Write doc
 
 - Ocean Baker
    - Complete implementation
