@@ -51,6 +51,7 @@
          - [Textures](bone-animation-textures#textures)
          - [Report](bone-animation-textures#report)
          - [Unreal Engine](bone-animation-textures#unreal-engine)
+         - [XML](bone-animation-textures#xml)
          - [Troubleshooting](bone-animation-textures#troubleshooting)
       - [Presets](bone-animation-textures#presets)
 - [[Data Baker]]
