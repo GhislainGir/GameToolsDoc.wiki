@@ -515,6 +515,14 @@ It's essential to understand the algorithm's inner workings to make the most of 
 - Rebuilding the skeletal animation in a shader is a multi-step process where even the smallest mistake can lead to major visual errors or completely break the system.
 - ...
 
+### XML
+
+The report can be exported to XML, which may potentially be used to automate the import process in a game engine through a custom importer that parses this file.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_xml.png?raw=true" alt="vat_xml"/>
+</p>
+
 ## Presets
 
 The BAT tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the BAT tool header.
