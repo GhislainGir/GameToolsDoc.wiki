@@ -235,7 +235,15 @@ For data that has been remapped to the [0:1] range for potential storage in 8-bi
 
 ### Unreal Engine
 
+The process of reconstructing the baked animation in the vertex shader follows the same core principles described in the *BAT* article, so this section will be brief.
 
+We'll assume the following: the object's XYZ positions are baked into the RGB channels of the first texture, and their rotations are baked as an axis-angle representation into the RGB/A channels of a second texture.
+
+The idea is to sample each object's position in its rest pose, which is encoded in the very first frame of the position texture. Then, the rotation texture is sampled at the desired frame to rotate the object around its rest position. After that, the translation offset is applied by sampling the position texture again at the desired frame. The same process can be used to correct normals, but in this case, the rotation must be performed around (0, 0, 0), so the reference position isn't needed.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_ue_01.png?raw=true" alt="oat_ue_01"/>
+</p>
 
 ### XML
 
