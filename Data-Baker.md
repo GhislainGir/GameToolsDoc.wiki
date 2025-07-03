@@ -276,7 +276,7 @@ You'll also be able to specify which '*virtual component*' the selected layer wi
 > Bit-packing one layer into another stored in Vertex Colors or Normals is not allowed. The 8-bit precision of Vertex Colors is insufficient for effective bit-packing, and the automatic normalization of normals can corrupt the stored bits. Additionally, packing a layer into one that is already packed is not permitted, nor can a layer be packed into itself. The tool is designed to prevent these invalid operations or, at the very least, to warn you when conflicts are detected.
 
 > [!WARNING]
-> Bit-packing data in the V channel of a UV map is **unsupported yet allowed**. This may sound counterintuitive, but the reasoning is solid. Blender’s FBX importer assumes the mesh comes from an OpenGL-oriented application (like Blender, Maya, or 3ds Max) and therefore applies a hardcoded **one-minus** operation to the V channel to conform to DirectX conventions.
+> Bit-packing data in the V channel of a UV map is **unsupported yet allowed**. This may sound counterintuitive, but the reasoning is solid. UE’s FBX importer assumes the mesh comes from an OpenGL-oriented application (like Blender, Maya, or 3ds Max) and therefore applies a hardcoded **one-minus** operation to the V channel to conform to DirectX conventions.
 >
 > This behavior can be found in the FbxStaticMeshImport.cpp file, line 758:
 > 
