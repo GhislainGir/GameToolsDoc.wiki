@@ -534,9 +534,9 @@ The BAT tool's configuration and settings can be saved as a preset, which can be
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
 
 ```
-- Windows: C:\Users\<your username>\AppData\Roaming\Blender Foundation\Blender\<version number>\scripts\presets\operator\databaker_bat\
-- MAC: Library\Application Support\Blender\<version number>\scripts\presets\operator\databaker_bat\
-- Linux: ~/.config/blender/<version number>/scripts/presets/operator/databaker_bat/
+- Windows: C:\Users\<your username>\AppData\Roaming\Blender Foundation\Blender\<version number>\scripts\presets\operator\gametools_batbaker\
+- MAC: Library\Application Support\Blender\<version number>\scripts\presets\operator\gametools_batbaker\
+- Linux: ~/.config/blender/<version number>/scripts/presets/operator/gametools_batbaker/
 ```
 
 > [!WARNING]
