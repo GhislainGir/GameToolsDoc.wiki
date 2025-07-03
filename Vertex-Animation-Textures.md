@@ -619,9 +619,9 @@ The VAT tool's configuration and settings can be saved as a preset, which can be
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
 
 ```
-- Windows: C:\Users\<your username>\AppData\Roaming\Blender Foundation\Blender\<version number>\scripts\presets\operator\databaker_vat\
-- MAC: Library\Application Support\Blender\<version number>\scripts\presets\operator\databaker_vat\
-- Linux: ~/.config/blender/<version number>/scripts/presets/operator/databaker_vat/
+- Windows: C:\Users\<your username>\AppData\Roaming\Blender Foundation\Blender\<version number>\scripts\presets\operator\gametools_vatbaker\
+- MAC: Library\Application Support\Blender\<version number>\scripts\presets\operator\gametools_vatbaker\
+- Linux: ~/.config/blender/<version number>/scripts/presets/operator/gametools_vatbaker/
 ```
 
 > [!WARNING]
