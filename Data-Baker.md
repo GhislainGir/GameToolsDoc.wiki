@@ -370,9 +370,9 @@ The Data Baker tool's configuration and settings can be saved as a preset, which
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
 
 ```
-- Windows: C:\Users\<your username>\AppData\Roaming\Blender Foundation\Blender\<version number>\scripts\presets\operator\databaker_data\
-- MAC: Library\Application Support\Blender\<version number>\scripts\presets\operator\databaker_data\
-- Linux: ~/.config/blender/<version number>/scripts/presets/operator/databaker_data/
+- Windows: C:\Users\<your username>\AppData\Roaming\Blender Foundation\Blender\<version number>\scripts\presets\operator\gametools_databaker\
+- MAC: Library\Application Support\Blender\<version number>\scripts\presets\operator\gametools_databaker\
+- Linux: ~/.config/blender/<version number>/scripts/presets/operator/gametools_databaker/
 ```
 
 > [!WARNING]
