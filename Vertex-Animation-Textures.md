@@ -191,7 +191,17 @@ Note that using **Nearest sampling** *may* therefore no longer be required, than
 > [!NOTE]
 > This whole precision issue might be even more complicated than it seems when you factor in 16.8 fixed point sampling, etc. GPUs are like proprietary black boxes, with the graphics API being the only thing that graphics card manufacturers are supposed to somewhat respect, at least in theory. Navigating the Vulkan, DirectX and Metal APIs to find a common ground is way beyond my expertise, so I won’t go any deeper into the topic. It's not like I'm knowledgeable enough to speak much more on it anyway (and I may actually be wrong here and there, please correct me if so).
 
-To conclude on packing methods, there are, of course, other approaches. Here’s one more, which could be called **continuous**, and that best utilizes the empty pixels that you may either get with the **one-frame-per-row** packing scheme *if* requiring POT *VATs*, or with the **multiple-rows-per-frame** packing scheme.
+Now, vertex data can be packed in many different ways, and ultimately, there's no strict rule. For example, storing one frame's worth of data across multiple rows doesn't necessarily require those rows to be adjacent—which, as explained earlier, prevents the use of pixel interpolation for frame blending.
+
+Alternatively, the rows could be offset by the number of frames, placing the data for the next frame directly above or below the current one.
+
+<p align="center">
+  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_07b.png?raw=true" alt="vat_07b"/>
+</p>
+
+This allows us to use pixel interpolation again, just like when all the data was stored in a single row. Same concept, different approach. I didn't explore this further because I had a gut feeling it could lead to unexpected complications—particularly when using a state machine to isolate specific clips within the animation. Every feature needs to be tested, documented, and supported with example content, so implementing every possible variation is a huge undertaking.
+
+To conclude on packing methods, there are, of course, other approaches. Here's one more, which could be called **continuous**, and that best utilizes the empty pixels that you may either get with the **one-frame-per-row** packing scheme *if* requiring POT *VATs*, or with the **multiple-rows-per-frame** packing scheme.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_underflow_01.png?raw=true" alt="vat_underflow_01"/>
