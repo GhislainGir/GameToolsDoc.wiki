@@ -513,7 +513,7 @@ Similarly, a different packing method involves scaling three normalized 32-bit f
 Given three x, y, z 32-bit floats, the packing algorithm is as follows:
 
 ```
-a = ceil(x*100*10)
+a = ceil(x*100)*10
 b = ceil(y*100)*0.1
 c = ceil(z*100)*0.001
 w = a + b + c
@@ -555,6 +555,29 @@ As you can see, the unpacked values deviate quite a bit from the packed values. 
 These packing methods can be extremely useful when storing data in various media, especially UVs, as the number of UV maps is limited and extra UV maps consume precious memory. For instance, the forward axis' XY components of grass blades could be packed and unpacked almost for free along their XY pivots using the '*Integer/Fraction*' method, assuming they are stored in centimeters and you don't mind a one-centimeter precision loss.
 
 This axis could then be used to modulate the amount of grass rotation around the pivot based on the wind, taking into account both the wind direction and the orientation of the grass blades.
+
+Following similar principles, a packing algorithm exists that offers more precision. Here's the python code:
+
+```
+def pack_better(x, y, z):
+    # Assume x, y, z ∈ [0, 1]
+    xq = int(x * 255.0 + 0.5)  # Quantize to 8-bit
+    yq = int(y * 255.0 + 0.5)
+    zq = int(z * 255.0 + 0.5)
+
+    # Pack into float
+    return xq / 256.0 + yq / (256.0 * 256.0) + zq / (256.0 * 256.0 * 256.0)
+
+def unpack_better(w):
+    xq = int(w * 256.0)
+    yq = int((w * 256.0 - xq) * 256.0)
+    zq = int((((w * 256.0 - xq) * 256.0) - yq) * 256.0)
+
+    x = xq / 255.0
+    y = yq / 255.0
+    z = zq / 255.0
+    return x, y, z
+```
 
 Using arithmetic to pack data is fine, but bit-wise operations typically offer much more flexibility and are an essential tool in any tech artist's toolbox.
 
