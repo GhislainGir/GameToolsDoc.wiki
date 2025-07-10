@@ -193,13 +193,13 @@ Note that using **Nearest sampling** *may* therefore no longer be required, than
 
 Now, vertex data can be packed in many different ways, and ultimately, there's no strict rule. For example, storing one frame's worth of data across multiple rows doesn't necessarily require those rows to be adjacent—which, as explained earlier, prevents the use of pixel interpolation for frame blending.
 
-Alternatively, the rows could be offset by the number of frames, placing the data for the next frame directly above or below the current one.
+Alternatively, the rows could be separated and *offset* by the total number of frames to bake, placing the data for the next frame directly above or below the current one.
 
 <p align="center">
   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_07b.png?raw=true" alt="vat_07b"/>
 </p>
 
-This allows us to use pixel interpolation again, just like when all the data was stored in a single row. Same concept, different approach. I didn't explore this further because I had a gut feeling it could lead to unexpected complications—particularly when using a state machine to isolate specific clips within the animation. Every feature needs to be tested, documented, and supported with example content, so implementing every possible variation is a huge undertaking.
+This lets us use pixel interpolation again, just like when all the data was stored in a single row—same concept, different approach. Stacking rows adjacently is probably a bit more GPU cache-friendly (though not in a way that would make a real difference, in my opinion), while stacking them separately comes with complications when sampling the animation in the vertex shader. The animation can no longer be played back by simply scrolling the vertical axis of the texture coordinates used to sample the VAT texture, since it’s now split into separate sections—the full animation for the first row of pixels, then the full animation for the second row, and so on. As a result, naive scrolling would cause the first row of pixels to reach data intended for the second row, and so on.
 
 To conclude on packing methods, there are, of course, other approaches. Here's one more, which could be called **continuous**, and that best utilizes the empty pixels that you may either get with the **one-frame-per-row** packing scheme *if* requiring POT *VATs*, or with the **multiple-rows-per-frame** packing scheme.
 
