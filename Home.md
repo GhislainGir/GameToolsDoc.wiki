@@ -18,7 +18,7 @@ This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compend
 
 0.3 - Public Release
 - New: Data Baker now supports numeric packing, allowing 2 or 3 floats to be packed into a single 32-bit UV float, either in the U or V channel. This technique offers much less precision than the current bit-packing method but survives the one-minus operation performed on the V channel.
-- New: Vertex Animation Texture now supports stacking multiple rows in a way that still allow pixel interpolation to be used for frame interpolation. New method is called 'Offset', as opposed to the previous method entitled 'Adjacent'. The new option is displayed in the appropriate panel, included in the report and exported to XML as well.
+- New: Vertex Animation Texture now supports stacking multiple rows in a way that still allow pixel interpolation to be used for frame interpolation. New method is called 'Offset', as opposed to the previous method entitled 'Adjacent'. The new option is displayed in the appropriate panel, included in the report and exported to XML as well. Wiki was updated to explain this new method.
 - Fix: Fixed an issue when bit-packing three floats with only two data-layers
 
 0.2 - Object Attributes Baker
