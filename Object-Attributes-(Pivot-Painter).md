@@ -7,7 +7,7 @@ This tool was originally intended as a simple imitation of existing **Pivot Pain
 The algorithm begins by **assigning a unique integer to each element**—or object—**incrementally while traversing the hierarchy**. The *root* element (for example, a tree trunk) is usually assigned *index 0*, its *first child* (a branch) gets *index 1*, that *child’s first child* (a leaf) gets *index 2*, the *second child* (another leaf) gets *index 3*, and so on.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_elem_index.png?raw=true" alt="pp_elem_index"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_elem_index.png?raw=true" alt="pp_elem_index"/>
 </p>
 
 The end goal is to store each element’s attributes—such as position or axis—in a specific texel of an RGB texture, while the **alpha channel is typically used to store the element’s parent index**.
@@ -15,13 +15,13 @@ The end goal is to store each element’s attributes—such as position or axis�
 The total number of elements to bake determines the *texture resolution*. For instance, *9,873* elements could fit into a texture as small as *100×100* pixels. **Index 234** would correspond to the **35th texel on the third row**. The first row of pixels holds data for elements *0–99*, the second row for *100–199*, the third row for *200–299*, and so on.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_index.png?raw=true" alt="pp_index"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_index.png?raw=true" alt="pp_index"/>
 </p>
 
 Once each element has been assigned a unique index, that index is used to assign a specific texel coordinate to all of its vertices' UVs (typically using a second UV map to preserve the mesh’s original UVs). Because the attribute is baked *per element*, *all vertices of that element must share the same UV coordinate*, pointing to the texel where the data is stored.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_texel.png?raw=true" alt="pp_texel"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_texel.png?raw=true" alt="pp_texel"/>
 </p>
 
 The UVs of the root element (the trunk, index 0) are collapsed and centered on the first texel, where its attributes—such as position and axis—are stored in the RGB channels of one or more textures. The parent index is also stored here, usually in the alpha channel, which, for the root element, is its own index.
@@ -29,7 +29,7 @@ The UVs of the root element (the trunk, index 0) are collapsed and centered on t
 The UVs of the object with index 1 (the first branch) are collapsed and centered on the second texel, where its own attributes are stored, along with its parent index (trunk, index 0). Since the parent index for this element is 0, we know the parent’s attributes are found in the first texel, which can then be sampled to retrieve the parent’s position, axis, and so on.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_pivot.png?raw=true" alt="pp_pivot"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_pivot.png?raw=true" alt="pp_pivot"/>
 </p>
 
 > [!NOTE]
@@ -44,7 +44,7 @@ Following this principle, an element sampling the texel at its UV coordinate can
 This process can be **repeated for all elements, as many times as necessary**, to traverse up the hierarchy and sample each ancestor’s attributes: an element’s own position, its parent’s position, its grandparent’s position, and so on.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_sample.png?raw=true" alt="pp_sample"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_sample.png?raw=true" alt="pp_sample"/>
 </p>
 
 One additional benefit of this technique—beyond supporting hierarchies of arbitrary depth—is that it allows any amount of data to be baked and accessed using *extra textures*, as long as the *texel order is preserved*: the first texel must store the data for the first element, the second texel for the second element, and so on. This ensures that the parent index in the hierarchy texture always points to the correct texel containing the parent’s data.
@@ -52,7 +52,7 @@ One additional benefit of this technique—beyond supporting hierarchies of arbi
 In addition to the texture storing the pivot position in RGB and the parent index in A, Pivot Painter typically uses a second texture to store the pivot axis in RGB and the element’s extents along that axis in A.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_axis.png?raw=true" alt="pp_axis"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_axis.png?raw=true" alt="pp_axis"/>
 </p>
 
 This enables not only the determination of the position around which a branch may pivot, but also the direction it faces and the length of the branch. This opens the door to more advanced vertex shaders: for example, wind effects can be adjusted based on the wind direction and the branch orientation. Wind samples can also be offset by the branch’s length, giving the impression that leaves carry more weight and play a bigger role in the branch's motion.
@@ -106,7 +106,7 @@ A lot of effort went into making the process of baking object attributes as stra
 A panel called '*Hierarchy*' lets you customize several options related to how the hierarchy is baked.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_hierarchy.png?raw=true" alt="pp_panel_hierarchy"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_hierarchy.png?raw=true" alt="pp_panel_hierarchy"/>
 </p>
 
 - **Use Pivot Painter**: Enable the use of Pivot Painter’s 16-bit integer to 16-bit float packing algorithm to store the index. If disabled, the index will be stored as-is in a float. When packing is enabled, the index must be decoded before use; otherwise, it can be read directly. Note that 16-bit floats can only reliably store integers as-is up to 2048!
@@ -119,7 +119,7 @@ A panel called '*Hierarchy*' lets you customize several options related to how t
 A panel called '*Mesh*' lets you customize several options related to generating & exporting the baked mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_mesh.png?raw=true" alt="pp_panel_mesh"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_mesh.png?raw=true" alt="pp_panel_mesh"/>
 </p>
 
 - **Scale**: Scale factor for the baked offsets/positions. This compensates for Blender's default unit (1 meter) and aligns with the target application's unit system. A default factor of 100 is used to convert from meters to centimeters, Unreal's default unit
@@ -140,7 +140,7 @@ A panel called '*Mesh*' lets you customize several options related to generating
 A panel called '*Textures*' lets you customize several options related to generating and exporting the attribute textures.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_texture.png?raw=true" alt="pp_panel_texture"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_texture.png?raw=true" alt="pp_panel_texture"/>
 </p>
 
 - **Max Width**: Maximum allowed texture width. Exceeding this may cancel the bake. 256 is recommended, as 256^2 allows the baking of up to 65K of elements, more than the precision offered by Pivot Painter's packing algorithm
@@ -157,7 +157,7 @@ A panel called '*Textures*' lets you customize several options related to genera
 A panel called '*XML*' lets you customize the export options for the XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_xml.png?raw=true" alt="pp_panel_xml"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_xml.png?raw=true" alt="pp_panel_xml"/>
 </p>
 
 - **Export**: Enable to export an XML file containing information about the bake process (recommended)
@@ -173,25 +173,25 @@ A panel called '*XML*' lets you customize the export options for the XML file.
 The Object Attributes Baker relies on the **actual relationships between objects** to bake the hierarchy and object attributes. To define the desired hierarchy, simply *parent* the objects accordingly—the bake will reflect this structure.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_01.png?raw=true" alt="pp_hierarchy_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_01.png?raw=true" alt="pp_hierarchy_01"/>
 </p>
 
 Each object’s origin must be correctly positioned (and oriented as well, especially if you intend to bake its axis or compute the object’s extents along a specific axis) and properly parented to form a valid hierarchy.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_03.png?raw=true" alt="pp_hierarchy_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_03.png?raw=true" alt="pp_hierarchy_03"/>
 </p>
 
 The hierarchy depth can be limited, allowing the algorithm to treat children at a certain depth as part of their parent—without needing to change the actual hierarchy. This is especially useful when working with LODs or managing large numbers of objects within a complex structure that would otherwise be too cumbersome to modify. The '*Filter Selection*' operator allows you to preview this behavior before baking. Simply select all the desired objects, set the depth limit, and press *Filter Selection* to remove from the selection any objects that won’t be affected by the limit.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_02.png?raw=true" alt="pp_hierarchy_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_02.png?raw=true" alt="pp_hierarchy_02"/>
 </p>
 
 Keep in mind that a leaf can be parented directly to the trunk, but it will still be treated as depth 2—just like a branch.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_04.png?raw=true" alt="pp_hierarchy_04"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_04.png?raw=true" alt="pp_hierarchy_04"/>
 </p>
 
 While this technically works, it may lead to issues later in shaders when trying to differentiate leaves from branches or twigs based on depth. For instance, you might want to apply rotations with specific amplitude and frequency to leaves, but the leaf highlighted in the illustration above will inherit any rotation applied to branches.
@@ -202,25 +202,25 @@ While this technically works, it may lead to issues later in shaders when trying
 Keep in mind that only mesh objects are baked. The tool will ignore any non-mesh objects in the hierarchy. In the example below, the mesh named 'leaf'—originally parented to a curve, which is parented to an empty, which in turn is parented to the root mesh—will be treated as if it is directly parented to the root mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_05.png?raw=true" alt="pp_hierarchy_05"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_hierarchy_05.png?raw=true" alt="pp_hierarchy_05"/>
 </p>
 
 Blender offers many handy tools to help you modify the hierarchy and pivots. Since this isn't intended to be a Blender tutorial, I won't go too deep into that topic here—just be aware that you have the option to move and rotate pivots as needed, with or without affecting the hierarchy.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/blender_pivot.gif?raw=true" alt="blender_pivot"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/blender_pivot.gif?raw=true" alt="blender_pivot"/>
 </p>
 
 Once the objects are set up, the next step is to list the attributes to bake for each element. Simply click the “+” icon in the interface.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_01.png?raw=true" alt="pp_panel_channels_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_01.png?raw=true" alt="pp_panel_channels_01"/>
 </p>
 
 This will add a new texture to the list, which you can rename by double-clicking it. This will also populate the 'Channels' subpanel underneath with new options.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_02.png?raw=true" alt="pp_panel_channels_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_02.png?raw=true" alt="pp_panel_channels_02"/>
 </p>
 
 > [!IMPORTANT]
@@ -229,7 +229,7 @@ This will add a new texture to the list, which you can rename by double-clicking
 Next, define what data to store in each of the texture’s RGBA channels. This setup follows Pivot Painter’s standard approach.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_03.png?raw=true" alt="pp_panel_channels_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_03.png?raw=true" alt="pp_panel_channels_03"/>
 </p>
 
 > [!NOTE]
@@ -241,7 +241,7 @@ Next, define what data to store in each of the texture’s RGBA channels. This s
 You can also add a second texture to store additional data—Pivot Painter typically uses this to store the pivot axis and the element’s extents along that axis.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_04.png?raw=true" alt="pp_panel_channels_04"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_channels_04.png?raw=true" alt="pp_panel_channels_04"/>
 </p>
 
 > [!NOTE]
@@ -257,7 +257,7 @@ The tool also lets you specify the source object when baking attributes using th
 > Because the tool offers many possibilities, it can be configured into unusual or unintended states. For example, baking the parent element’s data relative to the parent element can obviously lead to undefined behavior—such as a position or scale of zero.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_channels.png?raw=true" alt="pp_bake_channels"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_channels.png?raw=true" alt="pp_bake_channels"/>
 </p>
 
 The '**Source**' feature can be useful for replacing an object's transform with another by referencing a different object through a data-block custom property. For instance, when baking an object’s quaternion—which represents its rotation—you may want the object to be unrotated post-bake. This allows the quaternion to be reapplied later in the shader to restore the original rotation, rather than adding it on top of an already rotated object. This can be tricky to manage unless you disable the '**Merge**' feature in the '*Mesh*' panel, and reset the object’s rotation manually after baking. 
@@ -267,7 +267,7 @@ Alternatively, you can use the '**Source**' feature: leave the objects you want 
 The following illustration shows a possible workflow for using baked quaternions.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_quaternion.png?raw=true" alt="pp_bake_quaternion"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_quaternion.png?raw=true" alt="pp_bake_quaternion"/>
 </p>
 
 > [!IMPORTANT]
@@ -280,7 +280,7 @@ As mentioned earlier, Pivot Painter’s strength lies in its ability to traverse
 With this new paradigm, it’s now possible to create a dedicated hierarchy texture that stores up to four indices per element.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_hierarchy.png?raw=true" alt="pp_bake_hierarchy"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_hierarchy.png?raw=true" alt="pp_bake_hierarchy"/>
 </p>
 
 Another texture can then be used to store the element’s XYZ position in the RGB channels, while a separate texture may store the XYZ axis and the extents along that axis in its RGBA channels.
@@ -288,7 +288,7 @@ Another texture can then be used to store the element’s XYZ position in the RG
 While this setup introduces a constraint on the maximum hierarchy depth (though you can use a second hierarchy texture to store four additional indices, allowing for a maximum depth of eight), it eliminates the need for dependent texture fetches—potentially improving performance in shaders.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_hierarchy_mat.png?raw=true" alt="pp_bake_hierarchy_mat"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_hierarchy_mat.png?raw=true" alt="pp_bake_hierarchy_mat"/>
 </p>
 
 > [!NOTE]
@@ -303,7 +303,7 @@ The bake should generate a new mesh object, with the attribute image(s) saved wi
 It’s a good idea to check the generated mesh’s vertex-to-texel UVMap.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_result_uv.png?raw=true" alt="pp_bake_result_uv"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_result_uv.png?raw=true" alt="pp_bake_result_uv"/>
 </p>
 
 ### Mesh
@@ -311,7 +311,7 @@ It’s a good idea to check the generated mesh’s vertex-to-texel UVMap.
 Simply import the .fbx into your game engine. In *Unreal Engine*, you may want to check the following import options. 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_mesh_import.png?raw=true" alt="pp_mesh_import"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_mesh_import.png?raw=true" alt="pp_mesh_import"/>
 </p>
 
 > [!NOTE]
@@ -330,20 +330,20 @@ Each may need to be compressed in different formats:
 - Uncompressed 32-bit HDR: This might be required for the texture storing the parent element’s index if you’re baking more than 2048 elements and not using Pivot Painter’s packing algorithm. It’s the safest option for all textures, but comes with a higher memory cost.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_tex_compression.png?raw=true" alt="pp_bake_tex_compression"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_tex_compression.png?raw=true" alt="pp_bake_tex_compression"/>
 </p>
 
 Nearest sampling is required to prevent pixel interpolation. Each element needs to sample a specific texel, and any interpolation with unrelated neighboring data can corrupt the result—especially when using Pivot Painter’s packing algorithm, due to the bit scrambling it introduces.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_texture_filter.png?raw=true" alt="pp_texture_filter"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_texture_filter.png?raw=true" alt="pp_texture_filter"/>
 </p>
 
 > [!NOTE]
 > If the textures weren’t automatically exported, you’ll need to manually export them as .exr using the following settings.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_export_img_settings.png?raw=true" alt="vat_export_img_settings"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/VAT/vat_export_img_settings.png?raw=true" alt="vat_export_img_settings"/>
 </p>
 
 ### Report
@@ -351,7 +351,7 @@ Nearest sampling is required to prevent pixel interpolation. Each element needs 
 Once a bake is attempted, a report panel will appear in the '*Object Attributes*' panel, providing valuable insights into the baked information.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_report.png?raw=true" alt="pp_panel_report"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_panel_report.png?raw=true" alt="pp_panel_report"/>
 </p>
 
 - **Export**: Exports the report to an XML file following the XML export settings.
@@ -368,13 +368,13 @@ The process of reconstructing the hierarchy from the baked data is *not* as stra
 The first step is to get the element index, which can be computed from the dedicated vertex-to-texel UV map, as explained earlier.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_01.png?raw=true" alt="pp_ue_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_01.png?raw=true" alt="pp_ue_01"/>
 </p>
 
 Using that UV map, we sample the texture containing the parent indices a first time. By comparing the element index and the parent index, we can determine whether the element is parented to another. The parent index then needs to be converted back into UV coordinates using the texture size. With these UVs, the texture containing the parent indices can be sampled again. This process is repeated for as many levels as the hierarchy contains: at each depth level, we fetch the element's parent index, compute its UVs, and *whether it is parented*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_02.png?raw=true" alt="pp_ue_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_02.png?raw=true" alt="pp_ue_02"/>
 </p>
 
 > [!NOTE]
@@ -391,13 +391,13 @@ Using this depth value, we can then select the correct UVs to apply a rotation t
 We also need to compute a depth mask. This is important because while a rotation around the trunk's pivot applies to all vertices, a rotation at depth 1—for example, applied to branches—should not affect vertices that belong to the trunk. The depth mask ensures that each rotation is only applied where it should be.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_03.png?raw=true" alt="pp_ue_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_03.png?raw=true" alt="pp_ue_03"/>
 </p>
 
 Once UVs are shuffled, the hierarchy data can be sampled from the necessary textures: pivots, axis, etc.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_04.png?raw=true" alt="pp_ue_04"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_04.png?raw=true" alt="pp_ue_04"/>
 </p>
 
 Once the hierarchy data has been sampled for all necessary depths, it's up to you to transform the vertices using the method of your choice. In the case of a tree, this usually means applying simple rotations. However, performing these rotations in a hierarchical structure can be challenging for several reasons.
@@ -417,7 +417,7 @@ The most common way to apply a rotation in *Unreal Engine* is by using the **Rot
 This behavior is fine for isolated rotations, but it causes issues when chaining multiple rotations. That’s because the next rotation needs to be applied to the actual rotated position—not to the offset. That’s why, when working hierarchically, we need to accumulate or re-add the previous rotation’s input position before applying the next one.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_05.png?raw=true" alt="pp_ue_05"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_05.png?raw=true" alt="pp_ue_05"/>
 </p>
 
 > [!IMPORTANT]
@@ -426,7 +426,7 @@ This behavior is fine for isolated rotations, but it causes issues when chaining
 Applying rotations in reverse order is not an issue when rotating the vertex normal, since rotating a unit vector is always done relative to the origin (0,0,0). This means the order of rotations—forward or reverse—doesn’t affect the final result. However, for consistency, it’s recommended to follow the same order used for the World Position Offset (WPO).
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_06.png?raw=true" alt="pp_ue_06"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_ue_06.png?raw=true" alt="pp_ue_06"/>
 </p>
 
 > [!IMPORTANT]
@@ -440,7 +440,7 @@ The following illustration highlights two important points to keep in mind when 
 - When baking positions relative to parent elements, the positional data no longer represents an absolute position, but rather an offset from the parent. To reconstruct the actual position, these offsets must be added together along the hierarchy. For a leaf at depth 4, this means: trunk offset from the origin + branch offset from the trunk + twig offset from the branch + leaf offset from the twig.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_hierarchy_parent.png?raw=true" alt="pp_bake_hierarchy_parent"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/ObjectAttributes/pp_bake_hierarchy_parent.png?raw=true" alt="pp_bake_hierarchy_parent"/>
 </p>
 
 ### Troubleshooting
@@ -466,7 +466,7 @@ The following illustration highlights two important points to keep in mind when 
 The Pivot Painter tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the Pivot Painter tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Shared/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Shared/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
