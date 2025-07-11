@@ -1,6 +1,6 @@
-Welcome to the **Blender Game Tools** wiki!
+Welcome to the **Game Tools** wiki!
 
-This addon packs several **professional-grade techniques** commonly used in the **video game industry**:
+This Blender addon packs several **professional-grade techniques** commonly used in the **video game industry**:
 - [Vertex Animation Textures](wiki/Vertex-Animation-Textures): a tool that allows you to bake *animation* data, per vertex, into texture(s).
 - [Object Animation Textures](wiki/Object-Animation-Textures): a tool that allows you to bake *animation* data, per object, into texture(s).
 - [Bone Animation Textures](wiki/Bone-Animation-Textures): a tool that allows you to bake *animation* data, per bone, into texture(s).
