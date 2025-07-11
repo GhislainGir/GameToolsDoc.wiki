@@ -1,8 +1,5 @@
 Welcome to the **Blender Game Tools** wiki!
 
-> [!IMPORTANT]
-> This repository contains only documentation, images and content example files, not the actual addon itself, which is for now, **not yet publicly available**. Access to the beta is however available right now on my Patreon. @Ghislain GIRARDOT @TODO remove when no longer relevant
-
 This addon packs several **professional-grade techniques** commonly used in the **video game industry**:
 - [Vertex Animation Textures](wiki/Vertex-Animation-Textures): a tool that allows you to bake *animation* data, per vertex, into texture(s).
 - [Object Animation Textures](wiki/Object-Animation-Textures): a tool that allows you to bake *animation* data, per object, into texture(s).
