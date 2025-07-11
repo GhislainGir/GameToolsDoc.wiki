@@ -1,5 +1,5 @@
 <p align="center">
-   <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_preview.gif?raw=true" alt="oat_preview"/>
+   <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_preview.gif?raw=true" alt="oat_preview"/>
 </p>
 
 **Object Animation Texture** (*OAT*) is a technique very similar to **Bone Animation Texture** (*BAT*), and to a lesser extent, **Vertex Animation Texture** (*VAT*). *OAT* is based on a single key assumption that opens the door to a new way of thinking: vertices belonging to the same object move in a similar way.
@@ -31,7 +31,7 @@ A panel called 'Frames' lets you customize how the **frame range** and **referen
 - The **Custom** mode lets you specify a custom animation range and step.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_frames.png?raw=true" alt="oat_panel_frames"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_frames.png?raw=true" alt="oat_panel_frames"/>
 </p>
 
 Not much needs to be said about the **Scene** and **Custom** modes, but the **NLA** mode offers additional features and comes with extra constraints.
@@ -48,7 +48,7 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 > Clips that are looping should likely be clipped to remove the duplicated start and end frames. It’s also recommended to separate each clip by one frame; otherwise, the end frame of one clip will be replaced by the start frame of the next. The gif below illustrates this process using an armature—irrelevant for OATs—but the same principle applies to objects.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_add_clip.gif?raw=true" alt="oat_add_clip"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_add_clip.gif?raw=true" alt="oat_add_clip"/>
 </p>
 
 > [!NOTE]
@@ -62,7 +62,7 @@ Also, when using the **NLA** mode, the step setting may be applied differently:
 A panel called '*Textures*' lets you customize several options related to generating and exporting the **object animation texture(s)**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_01.png?raw=true" alt="oat_tex_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_01.png?raw=true" alt="oat_tex_01"/>
 </p>
 
 - **Max Width**: Maximum allowed texture width. Exceeding this may cancel the bake.
@@ -78,7 +78,7 @@ A panel called '*Textures*' lets you customize several options related to genera
 A panel called '*Export*', located in the '*Textures*' panel, lets you customize how the generated textures (skinning & animation) are exported, if exported at all.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_export.png?raw=true" alt="oat_panel_tex_export"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_tex_export.png?raw=true" alt="oat_panel_tex_export"/>
 </p>
 
 - **Export**: Enable to export the generated textures to an EXR file upon bake completion
@@ -91,7 +91,7 @@ A panel called '*Export*', located in the '*Textures*' panel, lets you customize
 A panel called '*Mesh*' lets you customize several options related to generating & exporting the baked mesh.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_mesh.png?raw=true" alt="oat_panel_mesh"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_mesh.png?raw=true" alt="oat_panel_mesh"/>
 </p>
 
 - **Origin**: Optional object to use as the baking origin instead of the world origin. It takes into account the object's location, rotation, and scale, which may lead to unexpected results. For this reason, it's considered experimental, but it might be useful in rare cases
@@ -114,7 +114,7 @@ A panel called '*Mesh*' lets you customize several options related to generating
 A panel called '*XML*' lets you customize the export options for the XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_xml.png?raw=true" alt="oat_panel_xml"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_xml.png?raw=true" alt="oat_panel_xml"/>
 </p>
 
 - **Export**: Enable to export an XML file containing information about the bake process (recommended)
@@ -133,19 +133,19 @@ The first step is to list the transforms you want to bake from the objects. Simp
 > Each texture must have a unique name! You can rename a texture by double-clicking it or using the exposed 'Name' property.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_01.png?raw=true" alt="oat_tex_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_01.png?raw=true" alt="oat_tex_01"/>
 </p>
 
 Next, configure what to store in the red channel. We'll assume most users will follow the common *OAT* approach: storing XYZ position in the RGB channels of one texture, and axis-angle rotation in the RGBA channels of a second texture. Start by setting the red channel to Position to store the X component, then set the green channel to Position for the Y component, and the blue channel to Position for the Z component.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_02.png?raw=true" alt="oat_tex_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_02.png?raw=true" alt="oat_tex_02"/>
 </p>
 
 Repeat the process for the objects' rotation, storing the axis and angle in a second texture.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_03.png?raw=true" alt="oat_tex_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_tex_03.png?raw=true" alt="oat_tex_03"/>
 </p>
 
 Most data types can be remapped to the [0:1] range using the '*Remap*' feature, allowing them to be stored in 8-bit textures—provided you're aware of the limitations that come with lower precision. When reading this data back from the texture, it must be remapped to its original [min:max] range using the reported offset and range values.
@@ -157,7 +157,7 @@ As a final step, review the settings in the Mesh panel. You may need to invert c
 Next, set up your simulation however you like. I’ll keep it simple—with a stack of cubes falling onto a plane.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_sim.png?raw=true" alt="oat_bake_sim"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_sim.png?raw=true" alt="oat_bake_sim"/>
 </p>
 
 Once everything is set up, specify the frame range—either using a custom range or the scene range—click Bake, and voilà!
@@ -167,7 +167,7 @@ Once everything is set up, specify the frame range—either using a custom range
 Baking an animation is just as simple. Set up the textures the same way as described in the Simulation section. Then, animate your objects using keyframes, and make sure each one has an NLA track. Voilà, the animation are ready to be baked!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_anim.png?raw=true" alt="oat_bake_anim"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_anim.png?raw=true" alt="oat_bake_anim"/>
 </p>
 
 ## Bake - Result
@@ -179,7 +179,7 @@ The bake should generate a new mesh object, with the object animation image(s) s
 It's a good idea to check the generated mesh's vertex-to-texel UV map. Each vertex should be centered on a unique texel in the first row of pixels, and the number of rows should match the configuration used for the bake.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_result_uv.png?raw=true" alt="oat_bake_result_uv"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_result_uv.png?raw=true" alt="oat_bake_result_uv"/>
 </p>
 
 ### Visualization
@@ -191,16 +191,16 @@ This feature has not been implemented yet, but it’s expected to eventually all
 Simply import the .fbx into your game engine. In *Unreal Engine*, you may want to check the following import options. 
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_mesh_import.png?raw=true" alt="oat_mesh_import"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_mesh_import.png?raw=true" alt="oat_mesh_import"/>
 </p>
 
 > [!NOTE]
 > If it wasn’t automatically exported, you’ll need to manually export the generated mesh to .fbx. Blender’s default export settings should work fine.
 
-You'll also probably want to tweak the mesh's [bounds](https://github.com/GhislainGir/BlenderGameToolsDoc/wiki/tech-art-compendium#bounds) using the info stated in the 'report' panel and/or XML file.
+You'll also probably want to tweak the mesh's [bounds](https://github.com/GhislainGir/GameToolsDoc/wiki/tech-art-compendium#bounds) using the info stated in the 'report' panel and/or XML file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_result_mesh_bounds.png?raw=true" alt="oat_bake_result_mesh_bounds"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_result_mesh_bounds.png?raw=true" alt="oat_bake_result_mesh_bounds"/>
 </p>
 
 > [!Important]
@@ -216,20 +216,20 @@ Each may need to be compressed in different formats:
 - Uncompressed 32-bit HDR: *BAT*s are unlikely to require 32-bit HDR textures, unless the texture stores an XYZW quaternion bit-packed into a single float. Most object-related data—such as position, rotation, and scale—can typically be represented accurately enough with 16-bit precision.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_tex.png?raw=true" alt="oat_bake_tex"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_bake_tex.png?raw=true" alt="oat_bake_tex"/>
 </p>
 
 If you're packing object data across multiple rows or using the experimental '*Continuous*' mode, **Nearest sampling** is required to prevent pixel interpolation. This may also apply even when stacking single rows of data, as some types—such as axis and angle, or quaternions (especially when bit-packed)—cannot be safely interpolated.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_texture_filter_small.png?raw=true" alt="oat_texture_filter_small"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_texture_filter_small.png?raw=true" alt="oat_texture_filter_small"/>
 </p>
 
 > [!NOTE]
 > If the textures weren’t automatically exported, you’ll need to manually export them as .exr using the following settings.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_export_img_settings.png?raw=true" alt="oat_export_img_settings"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_export_img_settings.png?raw=true" alt="oat_export_img_settings"/>
 </p>
 
 ### Report
@@ -237,7 +237,7 @@ If you're packing object data across multiple rows or using the experimental '*C
 Once a bake is attempted, a report panel will appear in the '*OAT Baker*' main panel, providing valuable insights into the baked information.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_report.png?raw=true" alt="oat_panel_report"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_panel_report.png?raw=true" alt="oat_panel_report"/>
 </p>
 
 - **Export**: Exports the report to an XML file following the XML export settings.
@@ -256,7 +256,7 @@ We'll assume the following: the object's XYZ positions are baked into the RGB ch
 The idea is to sample each object's position in its rest pose, which is encoded in the very first frame of the position texture. Then, the rotation texture is sampled at the desired frame to rotate the object around its rest position. After that, the translation offset is applied by sampling the position texture again at the desired frame. The same process can be used to correct normals, but in this case, the rotation must be performed around (0, 0, 0), so the reference position isn't needed.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/OAT/oat_ue_01.png?raw=true" alt="oat_ue_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/OAT/oat_ue_01.png?raw=true" alt="oat_ue_01"/>
 </p>
 
 ### XML
@@ -264,7 +264,7 @@ The idea is to sample each object's position in its rest pose, which is encoded 
 The report can be exported to XML, which may potentially be used to automate the import process in a game engine through a custom importer that parses this file.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/VAT/vat_xml.png?raw=true" alt="vat_xml"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/VAT/vat_xml.png?raw=true" alt="vat_xml"/>
 </p>
 
 ### Troubleshooting
@@ -287,7 +287,7 @@ The report can be exported to XML, which may potentially be used to automate the
 The OAT tool's configuration and settings can be saved as a preset, which can be easily applied with a single click at any time. Presets can be added or removed using the button located to the right of the OAT tool header.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Shared/preset.png?raw=true" alt="preset"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Shared/preset.png?raw=true" alt="preset"/>
 </p>
 
 This feature uses Blender's internal preset system, which creates Python files to store all the necessary data. These files are stored in the following directories:
