@@ -11,43 +11,43 @@ A vertex can only have **one attribute of a given type**:
 What does this mean for UV seams? A vertex might have *two UV coordinates in a single UV map*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_01.png?raw=true" alt="single_vert_attr_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_01.png?raw=true" alt="single_vert_attr_01"/>
 </p>
 
 In simple terms, the **mesh will be cut**, and these **vertices will be duplicated** so that one set of vertices has one UV coordinate, and the other set has the other UV coordinate.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_02.png?raw=true" alt="single_vert_attr_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_02.png?raw=true" alt="single_vert_attr_02"/>
 </p>
 
 This can easily be proven. When exporting two cylinders to *Unreal Engine*, one with *no UV map* and the other with a UV map containing a *single seam*, the latter contains two extra vertices for the seam.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_03.png?raw=true" alt="single_vert_attr_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_03.png?raw=true" alt="single_vert_attr_03"/>
 </p>
 
 This **principle applies to all vertex attributes**, such as *normals*. To create a hard edge or, more broadly, to create flat faces, vertices must be duplicated so that some have their normals pointing in one direction, and others have their normals pointing in another direction.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_04.png?raw=true" alt="single_vert_attr_04"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_04.png?raw=true" alt="single_vert_attr_04"/>
 </p>
 
 Again, this can be easily demonstrated. When exporting two spheres to *Unreal Engine*, one with *smooth shading* and the other with *flat shading*, the latter contains a significantly higher number of vertices.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_05.png?raw=true" alt="single_vert_attr_05"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_05.png?raw=true" alt="single_vert_attr_05"/>
 </p>
 
 That's simply because each face duplicates all its vertices so they can have unique normals.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_06.png?raw=true" alt="single_vert_attr_06"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_06.png?raw=true" alt="single_vert_attr_06"/>
 </p>
 
 The same principle applies to vertex colors. For a face to have a vertex color different from an adjacent face, the mesh must be cut, and the connected vertices must be duplicated so that some store one color, while the rest store another color.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_07.png?raw=true" alt="single_vert_attr_07"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/single_vert_attr_07.png?raw=true" alt="single_vert_attr_07"/>
 </p>
 
 This results in an increased vertex count that can be predicted and confirmed in any game engine.
@@ -78,7 +78,7 @@ In most game engines, **UVs are stored as 16-bit floats** for performance purpos
 In *Unreal Engine*, this is exposed through the '*full precision UVs*' option in the static mesh editor.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/full_prec_uv.png?raw=true" alt="full_prec_uv"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/full_prec_uv.png?raw=true" alt="full_prec_uv"/>
 </p>
 
 Similarly, when using *VAT*, *BAT*, *OAT*, *Pivot Painter*, or any other technique that requires *vertices to sample a very specific texel*, **Nearest sampling** is often mandatory to avoid data corruption. In such cases, 32-bit UVs might also be necessary, depending on the texture resolution and the texel precision required. For example, 4K textures will likely require 32-bit UVs to achieve texel accuracy.
@@ -88,13 +88,13 @@ Similarly, when using *VAT*, *BAT*, *OAT*, *Pivot Painter*, or any other techniq
 Good old lightmaps require unique UV layouts. In game engines where using lightmaps is common practice, or at least was, like *Unreal Engine*, it’s typical to see lightmap UVs automatically generated upon mesh import. This assumption can interfere with your setup and override any additional UV map you've used to store pivots, etc. Always double-check that such options don’t get in your way.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/gen_lightmap_import.png?raw=true" alt="gen_lightmap_import"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/gen_lightmap_import.png?raw=true" alt="gen_lightmap_import"/>
 </p>
 
 A static mesh can be further edited in the static mesh editor in case it was imported with the wrong settings.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/gen_lightmap.png?raw=true" alt="gen_lightmap"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/gen_lightmap.png?raw=true" alt="gen_lightmap"/>
 </p>
 
 # Collisions
@@ -113,31 +113,31 @@ As a result, *collisions*, which are typically *solved on the CPU* except in a f
 **Bounds** are used by the CPU to *determine if a mesh is in view* and thus, if it should be rendered. Similarly to collisions, **bounds are precomputed** based on the static mesh's raw vertex data.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/bounds_01.png?raw=true" alt="bounds_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/bounds_01.png?raw=true" alt="bounds_01"/>
 </p>
 
 As a result, a mesh that **may appear to be in view** based on its precomputed bounds **might no longer be in view once its vertices are displaced on the GPU** by a vertex shader.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/bounds_01.gif?raw=true" alt="bounds_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/bounds_01.gif?raw=true" alt="bounds_01"/>
 </p>
 
 Similarly, a mesh that **isn’t in view** and is therefore **occluded** might actually be **in view after its vertices are displaced on the GPU** by a vertex shader, but by that point, it’s **already been culled**. So, you can effectively make objects disappear!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/bounds_02.gif?raw=true" alt="bounds_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/bounds_02.gif?raw=true" alt="bounds_02"/>
 </p>
 
 You get the idea, this widely used, bounds-based, occlusion process doesn’t work well with vertex animation and vertex offsets. Unfortunately, there’s no magic solution to this issue, except to **arbitrarily increase the mesh’s bounds by a certain amount to account for vertex animation or the maximum expected offset**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/bounds_02.png?raw=true" alt="bounds_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/bounds_02.png?raw=true" alt="bounds_02"/>
 </p>
 
 This will make the CPU think the mesh takes more screen-space than it actually does and prevent undesired occlusion culling.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/bounds_03.gif?raw=true" alt="bounds_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/bounds_03.gif?raw=true" alt="bounds_03"/>
 </p>
 
 > [!WARNING]
@@ -150,7 +150,7 @@ Still on the topic of precomputed data: **distance fields**. They have become qu
 A distance field is essentially a **3D volume encapsulating a mesh**, where **each voxel encodes the distance to the nearest surface of the mesh**, negative if inside it.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/df_01.png?raw=true" alt="df_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/df_01.png?raw=true" alt="df_01"/>
 </p>
 
 With this data, and using a few derivative tricks, the *direction to the nearest surface can be deduced*. For example, sampling the field at a given point, and then slightly to the left of that point, reveals whether the distance increases or decreases in that direction. This indicates which way to go to get closer to the surface along the X axis. Repeat this process for Y and Z, and the resulting three components can be normalized into a direction vector (D)
@@ -158,7 +158,7 @@ With this data, and using a few derivative tricks, the *direction to the nearest
 Together with the distance (d), this allows the *nearest position on the mesh to be found from any sample location (p) within the 3D volume*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/df_02.png?raw=true" alt="df_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/df_02.png?raw=true" alt="df_02"/>
 </p>
 
 However, computing the distance to the nearest surface of the mesh for each voxel can be quite a taxing process for the CPU and/or GPU, which is why **distance fields are almost always precomputed offline** based on the mesh’s rest pose. As a result, no vertex animation or offset is taken into account, which can **mess up lighting, shadows**, and any other rendering feature that relies on distance fields in one way or another. A mesh may be animated on the GPU using a vertex shader, but its distance field will remain fixed just like any effect computed based on it.
@@ -167,7 +167,7 @@ However, computing the distance to the nearest surface of the mesh for each voxe
 > Similar to bounds, there’s no magic solution to this, and the one "hack" typically exposed in game engines like *Unreal Engine* is the ability to offset the distance field self-shadowing distance. Unfortunately, this doesn’t offer much flexibility. Moving vertices on the GPU isn’t really compatible with techniques that rely on precomputed data, that’s just how things are.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/df_bias.png?raw=true" alt="df_bias"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/df_bias.png?raw=true" alt="df_bias"/>
 </p>
 
 # Virtualized Rendering Systems (Nanite & VSM)
@@ -207,19 +207,19 @@ In *Unreal Engine*, this is exposed in material graphs through the **previous fr
 Simply put, you need to plug the current vertex offset into the ‘*current frame*’ pin, just like you would plug in the *world position offset* input in the material node.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/mv_01.png?raw=true" alt="mv_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/mv_01.png?raw=true" alt="mv_01"/>
 </p>
 
 You also need to plug the previous vertex offset into the ‘*previous frame*’ pin.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/mv_02.png?raw=true" alt="mv_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/mv_02.png?raw=true" alt="mv_02"/>
 </p>
 
 Since there’s no way to cache that data, it must be recomputed. This may sound complex, but **most vertex shaders are time-based**, so the same logic can be simply **duplicated**. **One might think that time should be replaced by $time - dt$ but this is automatically done for you in the vertex shader**, so you can just copy & paste the same logic. This will output the vertex offset for the previous frame and allow the engine to write motion vectors.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/mv_03.png?raw=true" alt="mv_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/mv_03.png?raw=true" alt="mv_03"/>
 </p>
 
 This will essentially *double the cost of the vertex shader*, but there’s no way around it. It’s a necessary evil to avoid a pixelated mess when using vertex animation along with temporal effects.
@@ -230,13 +230,13 @@ This will essentially *double the cost of the vertex shader*, but there’s no w
 Here are VAT-animated mesh particles with a custom Time provided by Niagara, without the use of the previous frame switch:
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/mv_without.gif?raw=true" alt="mv_without"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/mv_without.gif?raw=true" alt="mv_without"/>
 </p>
 
 And with it. As you can see, this allows temporal effects to eliminate most artifacts and enables motion blur to function properly.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/mv_with.gif?raw=true" alt="mv_with"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/mv_with.gif?raw=true" alt="mv_with"/>
 </p>
 
 # Texture compression settings, interpolation & nearest sampling
@@ -250,7 +250,7 @@ That said, *RGBA8* is likely impractical for storing arbitrary data in many tech
 For all these reasons, you'll likely want to limit yourself to uncompressed *RGBA8*, *HDR16*, or *HDR32* texture compression settings when using techniques like *VATs*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/tex_compression.png?raw=true" alt="tex_compression"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/tex_compression.png?raw=true" alt="tex_compression"/>
 </p>
 
 Having a solid understanding of the technical implications of working with a specific data storage format is just the beginning. **Sampling** can be just as complex.
@@ -260,7 +260,7 @@ Most often, textures are sampled using coordinates stored in UV maps. As mention
 By default, GPUs perform **bilinear interpolation** between the four texels (*a, b, c, d*) closest to the given UV coordinates. Texels *a* and *b* are linearly interpolated based on the *U* coordinate, and *c* and *d* in the same way. Then, the results of those two interpolations are themselves interpolated based on the *V* coordinate, producing the final bilinear result.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/interp_bilinear.png?raw=true" alt="interp_bilinear"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/interp_bilinear.png?raw=true" alt="interp_bilinear"/>
 </p>
 
 Therefore, if you want to **read** the value stored in a specific pixel rather than **sampling** it, this could become an issue.
@@ -268,7 +268,7 @@ Therefore, if you want to **read** the value stored in a specific pixel rather t
 Let’s assume the VAT is **2x2**, like in the illustration above. An unrealistically low resolution, but let’s go with it. Each texel is separated by *half a unit*, with one vertex centered on the left texel at 0.25 and another centered on the right texel at 0.75.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/interp_bilinear_coords.png?raw=true" alt="interp_bilinear_coords"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/interp_bilinear_coords.png?raw=true" alt="interp_bilinear_coords"/>
 </p>
 
 The smallest positive value that can be represented by a 16-bit float is ```2⁻¹⁴ × (0 + 0/1024) ≈ 0.000000059604645```. This gives you an idea of how precise UVs can be.
@@ -287,7 +287,7 @@ We would expect UVs to be very precise for the first few texels, near 0, but clo
 At this point, **Nearest sampling** becomes mandatory. This method instructs the GPU to *avoid interpolation* and *select the nearest texel* based on a given UV coordinate. In this case, the UV coordinate is closest to texel 'b'.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/interp_nearest.png?raw=true" alt="interp_nearest"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/interp_nearest.png?raw=true" alt="interp_nearest"/>
 </p>
 
 However, we’re still not out of trouble.
@@ -310,7 +310,7 @@ Normals can be computed in your DCC software, like Blender, in many different wa
 Additionally, there's no direct correlation between a vertex's position (or its offset) and its normal, so the normal can't be derived from the offset alone. For example, a vertex moved along its normal would change position, but its normal wouldn't. Yet it may very well change the normal of neighboring vertices!
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/wpo_normal.gif?raw=true" alt="wpo_normal"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/wpo_normal.gif?raw=true" alt="wpo_normal"/>
 </p>
 
 This is a more complex topic than many tech artists may initially realize. For this reason, normals often have to be baked along with offsets when using vertex animation textures. However, normals can still be manually fixed in certain cases, such as when using object animation textures where the object's rotation and pivot point are encoded in the texture, allowing the normal to be rotated and corrected. Bone animation textures also encode bone pivot and quaternion information, which can be used to fix the normal.
@@ -366,7 +366,7 @@ This remapping process is what causes our beloved normal maps to look the way th
 As a result of the remapping process, this typically results in a light bluish color in the normal map, as the remapped XYZ values tend to center around the positive Z axis, with minimal displacement in the X and Y axes. This bluish tint reflects the neutral, upward-facing direction in tangent space.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/remapping_01.png?raw=true" alt="remapping_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/remapping_01.png?raw=true" alt="remapping_01"/>
 </p>
 
 Next, when sampling the texture and reading the normal in the [0:255] range, the opposite operation needs to be performed:
@@ -745,17 +745,17 @@ I’m not yet well-versed in the techniques used to prevent this, but one simple
 
 Following the instructions described above, an algorithm can be created to pack two floats in 16 and 15 bits respectively, with one bit left out to prevent '*NaNs*'.
 
-Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/float_16_15_pack.hlsl)
+Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/float_16_15_pack.hlsl)
 
-And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/float_16_15_unpack.hlsl)
+And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/float_16_15_unpack.hlsl)
 
 ## Bit-packing - Three floats
 
 Following the instructions described above, an algorithm can be created to pack three floats in 11, 10 and 10 bits respectively, with one bit left out to prevent '*NaNs*'.
 
-Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/float_11_10_10_pack.hlsl) 
+Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/float_11_10_10_pack.hlsl) 
 
-And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/float_11_10_10_unpack.hlsl)
+And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/float_11_10_10_unpack.hlsl)
 
 ## Bit-packing - Data corruption
 
@@ -805,9 +805,9 @@ The solution is to **store a 16-bit integer within the bits of a 16-bit float**.
 
 Sampling a 16-bit float *HDR* texture in a material graph in *Unreal Engine* induces a 32-bit float conversion, scrambling the bits and making the *asfloat()* and *asint()* methods unusable. Therefore, a special algorithm must be used to 'split' the integer bits and distribute them across the sign, exponent, and mantissa components of the 16-bit float in a way that survives the 16-bit to 32-bit conversion.
 
-Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/pivot_painter_pack.hlsl) 
+Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/pivot_painter_pack.hlsl) 
 
-And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/pivot_painter_unpack.hlsl)
+And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/pivot_painter_unpack.hlsl)
 
 > [!NOTE]
 > This may seem complex and costly, but it's not. The packing is only applied during the baking process, offline, and the unpacking, computed in the vertex shader, involves just a couple of bitwise operations—the fastest operations. The cost is well buried under the cost of the GPU having to wait for the dependent texture fetches anyway, as discussed [here](#pivot-painter---theory).
@@ -816,9 +816,9 @@ And here's the documented unpacking algorithm: [HLSL](https://github.com/Ghislai
 
 The method for packing the **three smallest quaternion components** is *well-documented*, so this section will be brief. In short, the method leverages **quaternion properties** to identify the largest component between the XYZ and W components, discarding it. We’re left with the 'three smallest' components, hence the name of the method. These three components are known to be no greater than $1/sqrt(2)$, thanks to certain quaternion properties, allowing their range to be remapped to minimize precision loss during packing. The **three components can be converted into 10-bit integers and stored in 30 bits, leaving 2 bits to store the sign of the largest discarded component in a 32-bit float**. This allows the quaternion to be fully reconstructed during decoding with minimal precision loss. While the method can be pushed further to encode a quaternion in less than 30 bits with decent precision, 32 bits are most commonly used for the convenience of the format.
 
-Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/three_smallest_encode.hlsl) 
+Here's the documented packing algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/three_smallest_encode.hlsl) 
 
-And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/three_smallest_decode.hlsl)
+And here's the documented unpacking algorithm: [HLSL](https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/three_smallest_decode.hlsl)
 
 # Space Switching
 
@@ -827,13 +827,13 @@ The concept of switching space can be a bit tricky at first, but it's something 
 Let’s start simple and assume we’re **baking XY pivots into the UVs**. To keep things straightforward, we’ll ignore any coordinate system differences between applications (like Blender and Unreal Engine) and assume that the X and Y positions, in meters, are stored directly in the UVs, as-is. To make it even simpler, the mesh consists of a single cube positioned at *0.5, 0.153, and 0.014* in *X, Y, and Z* respectively.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_01.png?raw=true" alt="space_cube_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_01.png?raw=true" alt="space_cube_01"/>
 </p>
 
 In this setup, all the vertices of the cube are collapsed onto the UV location that corresponds to its XY position: (0.5, 0.153)—Z is discarded for simplicity's sake.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_02.png?raw=true" alt="space_cube_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_02.png?raw=true" alt="space_cube_02"/>
 </p>
 
 Now, you might wonder: what exactly is a '*position*'? What gives this cube its specific XYZ coordinates in the first place?
@@ -841,13 +841,13 @@ Now, you might wonder: what exactly is a '*position*'? What gives this cube its 
 Simply put, its XYZ position describes how far it is **offset from the origin**: *(0, 0, 0)*.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_03.png?raw=true" alt="space_cube_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_03.png?raw=true" alt="space_cube_03"/>
 </p>
 
 If you had control over that origin and moved it to *(0.5, 0.1, 0.0)* in XYZ, the cube’s position would then read as *(0.0, 0.053, 0.014)*—relative to this new origin.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_04.png?raw=true" alt="space_cube_04"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_04.png?raw=true" alt="space_cube_04"/>
 </p>
 
 Moving the origin towards the cube is the same as moving the cube towards the origin. This idea of **relativity is at the heart of space switching**. It's all about deciding what the point of reference in the world is, and how everything else is positioned, rotated, or scaled in relation to it.
@@ -857,7 +857,7 @@ Now, if we assume this world origin becomes the mesh’s own origin when exporte
 The vertex UVs would still read *(0.5, 0.153)* regardless of what happens to the object afterward. It could be placed in a different world, **offset from the origin, rotated, or scaled**—but the values in the **UVs would not change**. They’ll always represent the position as if the mesh were centered at the world origin, unrotated and unscaled—in other words, the position in *local space*, relative to the mesh’s own origin.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_05.png?raw=true" alt="space_cube_05"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_05.png?raw=true" alt="space_cube_05"/>
 </p>
 
 To summarize, *the local space is essentially a self-contained world where the '*static mesh asset*' is always at the center, untransformed*.
@@ -865,7 +865,7 @@ To summarize, *the local space is essentially a self-contained world where the '
 Knowing this, once the mesh is placed in a game engine and further transformed, the pivot stored in the UVs—in local space—would no longer correlate to its actual position in this new world, which is now determined by the mesh’s new transform. This new context is what we refer to as **world space**.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_06.png?raw=true" alt="space_cube_06"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_06.png?raw=true" alt="space_cube_06"/>
 </p>
 
 To go from local to world space, the solution is simple: read the *local-space* position from the UVs and apply the mesh’s 4x4 **world matrix**.
@@ -873,7 +873,7 @@ To go from local to world space, the solution is simple: read the *local-space* 
 A 4x4 matrix is like a magic black box—four rows of four values, precisely ordered so that when a vector is multiplied by this matrix, all the *affine* transformations it describes are applied: translation, rotation, scale, and even shear.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_07.png?raw=true" alt="space_cube_07"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/space_cube_07.png?raw=true" alt="space_cube_07"/>
 </p>
 
 A 4x4 matrix that doesn't apply any transform is called the **identity** matrix. It's the equivalent of "1" in matrix multiplication, just like how multiplying by 1 in arithmetic doesn't change a number.
@@ -977,13 +977,13 @@ The same process applies to a mesh that is not only offset from the origin, as i
 Just like building 4x4 matrices, no one is expected to multiply a vector by a matrix manually. Graphics APIs provide handy operators to do this. In HLSL, a simple ```mul(xyzw, matrix)``` will do! Most game engines expose them to the user in various ways. In Unreal Engine’s material graph, for example, this is available as the '*TransformPosition*' node.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transformpos.png?raw=true" alt="matrix_transformpos"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transformpos.png?raw=true" alt="matrix_transformpos"/>
 </p>
 
 You might also notice a similar node called '*TransformVector*'.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transformvector.png?raw=true" alt="matrix_transformvector"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transformvector.png?raw=true" alt="matrix_transformvector"/>
 </p>
 
 So, what’s the difference? The '*TransformVector*' node assumes that the vector you're transforming represents a direction, not a position. Metaphorically, if you're standing in your home and point North, and then do the same in your local grocery store, your orientation remains unchanged, regardless of your location. That’s why '*TransformVector*' skips the translation part of the matrix entirely and only applies rotation and scale: uniform scaling changes the vector’s length, while non-uniform scaling can both change its length and skew it, altering its direction!
@@ -991,7 +991,7 @@ So, what’s the difference? The '*TransformVector*' node assumes that the vecto
 You’ll also see that both nodes offer several options. For example, transforming a position from local space to camera space is like asking: “What is this position—originally defined relative to the mesh’s own origin—relative to the camera’s world transform?”
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transform.png?raw=true" alt="matrix_transform"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transform.png?raw=true" alt="matrix_transform"/>
 </p>
 
 Here's a breakdown of the available options:
@@ -1009,7 +1009,7 @@ Hopefully, this brief chapter has shed some light on the principle of switching 
 The key takeaway is **consistency**. You can retrieve data in local space and perform computations there before transforming it into world space. Or, you can retrieve data in local space, transform it to world space, and then perform computations.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transform_ls_ws.png?raw=true" alt="matrix_transform_ls_ws"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/matrix_transform_ls_ws.png?raw=true" alt="matrix_transform_ls_ws"/>
 </p>
 
 The two material graphs above produce the exact same result: an oscillating rotation about the world X axis, around a pivot point stored in the UVs. Notice how all inputs to the 'Rotate About Axis' node are in the same space, and its output remains in that space as well—meaning it must be transformed to world space before feeding into the material’s '*World Position Offset*', which, as the name implies, operates in *world space*.
@@ -1045,19 +1045,19 @@ To summarize, both operate at different stages of the pipeline—the vertex shad
 This isn't particularly well visualized in Unreal Engine's material graph, but the following illustration might help:
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_01.png?raw=true" alt="vertex_interp_01"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_01.png?raw=true" alt="vertex_interp_01"/>
 </p>
 
 Any graph built and connected to a pixel shader pin is evaluated in the pixel shader. Similarly, graphs built and connected to a vertex shader pin (WPO, essentially) are evaluated in the vertex shader.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_02.png?raw=true" alt="vertex_interp_02"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_02.png?raw=true" alt="vertex_interp_02"/>
 </p>
 
 There’s one exception: the **Vertex Interpolator** node, which can be summarized with the following illustration.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_03.png?raw=true" alt="vertex_interp_03"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_03.png?raw=true" alt="vertex_interp_03"/>
 </p>
 
 A node graph connected to the Vertex Interpolator node is *computed in the vertex shader and the result is 'sent' to the pixel shader*. But how does a vertex shader send data to a pixel shader? Simply put—*through interpolation*. Interpolation is a built-in part of the GPU’s fixed-function pipeline. It’s not programmable like shaders and is handled automatically during rasterization. When a triangle is rasterized, the GPU takes the outputs from the vertex shader (such as colors, UVs, normals, etc.) and interpolates them across the triangle’s surface for each fragment using barycentric coordinates based on the triangle’s three vertices.
@@ -1065,7 +1065,7 @@ A node graph connected to the Vertex Interpolator node is *computed in the verte
 Here is an illustration of vertex UVs being interpolated for a given fragment using barycentric coordinates. Each of the triangle’s three vertices is assigned a weight, and the sum of all three weights equals one.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/barycentric.png?raw=true" alt="barycentric"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/barycentric.png?raw=true" alt="barycentric"/>
 </p>
 
 This interpolation happens after the vertex shader but before the pixel shader runs, so interpolated values are available in the pixel shader.
@@ -1094,7 +1094,7 @@ For example, the mesh may move farther from the camera and appear smaller, but i
 Furthermore, *not all computations can be performed on vertices*. Pixel interpolation is often needed to access **interpolated UVs**, as shown in the illustration below. A spherical gradient can’t be magically created in the middle of a 4-vertex plane in the vertex shader. More technically, it can be created, but the values computed at the vertex level would simply be 0.0 (outside the sphere mask), meaning the pixel shader would only have 0 values to interpolate with.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_04.png?raw=true" alt="vertex_interp_04"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_04.png?raw=true" alt="vertex_interp_04"/>
 </p>
 
 Dynamic changes in topology can also cause visual artifacts when vertex interpolators are used to drive visual parameters. Virtualized geometry (like Nanite) is a good example—it can *break* shaders that rely heavily on vertex interpolators.
@@ -1102,7 +1102,7 @@ Dynamic changes in topology can also cause visual artifacts when vertex interpol
 Some data *must* be passed to the pixel shader via vertex interpolators because vertex and pixel shaders take different inputs and operate at different stages—before and after rasterization, respectively. This also depends on the rendering engine and what data the developers decide to pass to each shader. A good example is Unreal Engine’s **Pre-Skinned** Nodes, which aren’t directly available in the pixel shader, but can be accessed if passed through a vertex interpolator.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_05.png?raw=true" alt="vertex_interp_05"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_05.png?raw=true" alt="vertex_interp_05"/>
 </p>
 
 Another example is the **PixelNormalWS** node which, as the name suggests, provides data that’s only available per pixel—thanks to rasterization. Pixels only 'exist' after rasterization, which is made possible by triangles formed from vertices. Since vertices are processed first, rasterization hasn’t occurred yet. The **Fresnel** node is another case where the dot product between the view direction and the surface normal—which doesn't exist yet at the vertex level—is used. To summarize, imagine a point cloud, where each point represents a vertex—that’s what the vertex shader operates on. Anything related to the mesh’s surface can’t be accessed in the vertex shader because the surface hasn’t been rasterized yet!
@@ -1113,5 +1113,5 @@ Another example is the **PixelNormalWS** node which, as the name suggests, provi
 The Vertex Interpolator node is often referenced in Unreal Engine’s documentation and various tutorials as a way to simplify the now-deprecated method of using custom UVs to perform computations in the vertex shader and store the results in UV channels for the pixel shader to interpolate. Both methods are still valid today and are not mutually exclusive. Vertex Interpolators and custom UVs both go through the same fixed-function interpolation stage and use registers, but Vertex Interpolators do not 'use' custom UVs. You still retain access to all 8 UV sets as usual, as far as I know.
 
 <p align="center">
-  <img src="https://github.com/GhislainGir/BlenderGameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_custom_uv.png?raw=true" alt="vertex_interp_custom_uv"/>
+  <img src="https://github.com/GhislainGir/GameToolsDoc/blob/main/Doc/Images/Compendium/vertex_interp_custom_uv.png?raw=true" alt="vertex_interp_custom_uv"/>
 </p>
