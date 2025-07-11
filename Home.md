@@ -49,9 +49,10 @@ This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compend
    - Nanite: Do more research
    - Raytracing: Do more research
 
-- Features
-   - Corrective shapekey: provide shapekey A & B and generate shapekey C so that A+B result in the provided pose
+- Ideas
+   - ABZU's corrective shapekey
    - Adjacency map (nearest uv boundary)
    - Tangent map (spline interpolation for VAT/BAT/OAT)
    - Curve SDF
-   - Bake 2D Pose in UVs and output lerp curves
+   - Naughty Dog's method for approximating a vertex animation using armature/bones/weights
+   - GoW's foliage billboard generation method
