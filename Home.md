@@ -13,6 +13,14 @@ This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compend
 
 # RELEASE NOTES
 
+0.3.1 - Fixes & New Layout Modes
+- New: VAT Baker now supports baking custom normals.
+- New: VAT/OAT/BAT Bakers now support a new data packing mode for handling overflow and underflow: "Adjacent/Offset". The original "Adjacent" layout is no longer the default. The new "Offset" mode enables pixel interpolation for frame blending, even when data spans multiple rows. This can introduce complications when scrolling textures, as vertices may sample data meant for others if not properly constrained. However, this is not an issue in Unreal Engine when using the provided content examples and template material functions.
+- Fix: Various code cleanups.
+- Fix: Preset system corrected.
+- Fix: VAT Baker now includes a safety check to prevent texture export if the blend file is unsaved.
+- Fix: BAT Baker now correctly reports frame padding information.
+
 0.3 - Public Release
 - New: Data Baker now supports numeric packing, allowing 2 or 3 floats to be packed into a single 32-bit UV float, either in the U or V channel. This technique offers much less precision than the current bit-packing method but survives the one-minus operation performed on the V channel.
 - New: Vertex Animation Texture now supports stacking multiple rows in a way that still allow pixel interpolation to be used for frame interpolation. New method is called 'Offset', as opposed to the previous method entitled 'Adjacent'. The new option is displayed in the appropriate panel, included in the report and exported to XML as well. Wiki was updated to explain this new method.
