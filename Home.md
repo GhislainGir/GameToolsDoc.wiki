@@ -13,6 +13,10 @@ This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compend
 
 # RELEASE NOTES
 
+0.3.2 - Fixes
+- Fix: BAT scale baking issue due to unit_axis_order
+- QoL: Texture Name property not properly exposed in the Object Attributes baker
+
 0.3.1 - Fixes & New Layout Modes
 - New: VAT Baker now supports baking custom normals.
 - New: VAT/OAT/BAT Bakers now support a new data packing mode for handling overflow and underflow: "Adjacent/Offset". The original "Adjacent" layout is no longer the default. The new "Offset" mode enables pixel interpolation for frame blending, even when data spans multiple rows. This can introduce complications when scrolling textures, as vertices may sample data meant for others if not properly constrained. However, this is not an issue in Unreal Engine when using the provided content examples and template material functions.
