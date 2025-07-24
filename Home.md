@@ -7,7 +7,7 @@ This Blender addon packs several **professional-grade techniques** commonly used
 - [Object Attributes Textures](wiki/Object-Attributes-(Pivot-Painter)): a tool that allows you to bake data, per object, into texture(s). Previously known as '**Pivot Painter 2.0**', it has been rebranded due to improvements that offer greater flexibility and potentially open the door to *new workflows*.
 - [Signed Distance Fields](wiki/SDF-Baker): a tool that allows you to bake *signed distance fields*.
 - [Data Baker](wiki/Data-Baker): a tool that allows you to bake various types of data into *UVs, Vertex Colors, or Normals*, offering great flexibility and advanced *bit-packing techniques*.
-- [FFT Ocean Baker](wiki/Ocean-Baker): a tool that streamlines the process of baking Blender's FFT-based ocean modifier into a set of tiling, looping textures containing displacement offsets, normals & peaks. It is considered experimental due to the bake's performance issues. **This is still under development and isn't available yet**.
+- [FFT Ocean Baker](wiki/Ocean-Baker): a tool that streamlines the process of baking Blender's FFT-based ocean modifier into a set of tiling, looping textures containing displacement offsets, normals & peaks. **This is still under development and isn't available yet**.
 
 This wiki includes an extensive [Technical Art Compendium](wiki/Tech-Art-Compendium) that provides additional information relevant to all the tools and techniques listed above.
 
